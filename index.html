@@ -9,12 +9,12 @@
 <meta property="og:title" content="Yiming Tang · 唐一茗">
 <meta property="og:description" content="AgentVoya · Baidu · USC · UC Irvine">
 <link rel="icon" href="asset/yt.svg?v=2">
-<link rel="stylesheet" href="timeline.css?v=4">
+<link rel="stylesheet" href="timeline.css?v=5">
 <script>
 const language = new URLSearchParams(location.search).get('lang');
 if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) document.documentElement.lang = 'en';
 </script>
-<script src="timeline.js?v=4" defer></script>
+<script src="timeline.js?v=5" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -110,6 +110,7 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="en">I take models from experiments to production at Baidu Baikan. I build pipelines to clean, label and validate training data, then train the models, evaluate their performance and make inference more efficient.</p>
 </div></section>
 <section id="existi" data-group="life" data-date="2026.02" data-name="Existi · 已暂停|Existi · Paused">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">2026.02 启动　/　已暂停</span><span lang="en">Started Feb 2026　/　Paused</span></div>
 <h2>Existi</h2>
@@ -118,11 +119,74 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="zh">拍下海边的日出或和朋友的野餐，Existi 就能用 AI 识别照片里的场景，解锁对应的成就。</p>
 <p lang="en">Existi used AI to spot moments like a beach sunrise in your photos and unlock collectible Charms.</p>
 <p lang="zh">初代产品「万象」入围魔搭黑客松复赛，吸引了 28 位种子用户。后来我独立开发了 Existi，将成就目录扩充到 <strong>5,898 枚</strong>。</p>
-<p lang="en">My prototype, Omniverse, reached the ModelScope Hackathon semifinals and drew 28 early users. I then built Existi independently, expanding the catalog to <strong>5,898 Charms</strong>.</p>
-<a class="visit" href="https://modelscope.cn/posts/5870"><span lang="zh">查看初代产品 · ModelScope</span><span lang="en">Omniverse on ModelScope</span></a>
+<p lang="en">Omniverse, my prototype, reached the ModelScope Hackathon semifinals and drew 28 early users. I built Existi on my own and grew its catalog to <strong>5,898 Charms</strong>.</p>
+<div class="actions">
+  <button type="button" class="visit" id="open-charms" aria-haspopup="dialog" aria-controls="charm-wall"><span lang="zh">查看成就</span><span lang="en">View Charms</span></button>
+  <a class="visit" href="https://modelscope.cn/posts/5870"><span lang="zh">初代产品 · ModelScope</span><span lang="en">Omniverse · ModelScope</span></a>
 </div>
-<div class="engraving collection">
-  <div class="charms" role="group" aria-labelledby="wall-caption">
+</div></section>
+<section id="cost" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
+<div class="engraving" aria-hidden="true"></div>
+<div class="copy">
+<div class="eyebrow"><span lang="zh">开发工具</span><span lang="en">Developer tool</span>　/　2026.04</div>
+<h2>AI Cost <em>Estimator</em></h2>
+<h3 lang="zh">用 AI 写一个应用，到底要花多少钱？</h3><h3 lang="en">What will it cost to build an app with AI?</h3>
+<p lang="zh">我用 AI 编程工具做了一个计算器。开发者输入项目规模、功能复杂度和质量要求，就能比较不同工具和模型的预估费用。它覆盖 27 家供应商的 135 多个模型。</p>
+<p lang="en">I used AI coding tools to build a calculator for their own costs. Developers can compare estimates across 135+ models from 27 providers based on the size, complexity and quality requirements of a project.</p>
+<a class="visit" href="https://ai-cost-estimator.com/">ai-cost-estimator.com</a>
+</div></section>
+<section id="rate" data-group="work" data-date="2026.06" data-name="Rate My AI">
+<div class="engraving" aria-hidden="true"></div>
+<div class="copy">
+<div class="eyebrow"><span lang="zh">评测社区</span><span lang="en">Community</span>　/　2026.06</div>
+<h2>Rate <em>My</em> AI</h2>
+<h3 lang="zh">跑分之外，谁用过它，帮了什么忙？</h3><h3 lang="en">What did the tool actually help you do?</h3>
+<p lang="zh">我做了一个 AI 工具点评社区，让人们分享它在具体任务里节省了多少时间、哪里容易出错，以及自己是否愿意推荐。</p>
+<p lang="en">I built a review community where people share how much time an AI tool saved on a specific task, where it went wrong and whether they would recommend it.</p>
+<p lang="zh">我还设计了社区吉祥物 Remy，给它画了 16 种表情。</p><p lang="en">I also designed Remy, the community mascot, with 16 expressions.</p>
+<a class="visit" href="https://rate-my-ai.com/">rate-my-ai.com</a>
+</div></section>
+<section id="stealthrank" data-group="papers" data-date="2026.07" data-name="StealthRank">
+<div class="engraving" aria-hidden="true"></div>
+<div class="copy paper">
+<div class="eyebrow">ICML 2026 Workshop</div>
+<h2>Stealth<em>Rank</em></h2>
+<h3>LLM Ranking Manipulation via Stealthy Prompt Optimization</h3>
+<p lang="zh">当大模型替人挑选商品时，商家能否只靠改写商品描述，就让自己的商品排到前面？我们在多个模型上验证了这种风险。</p>
+<p lang="en">When a language model recommends products, can a seller move up the list just by changing the description? We showed how this can happen across multiple models.</p>
+<div class="credits"><strong>Yiming Tang</strong>, Yi Fan, Chenxiao Yu, Tiankai Yang, Yue Zhao, Xiyang Hu<br>Trustworthy AI for Good (AI4GOOD) Workshop @ ICML 2026</div>
+<a class="visit" href="https://arxiv.org/abs/2504.05804"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
+</div></section>
+<section id="agentvoya" data-group="work" data-date="现在|Now" data-name="AgentVoya">
+<div class="engraving" aria-hidden="true"></div>
+<div class="copy">
+<div class="eyebrow"><span lang="zh">现在　/　创始人兼首席执行官</span><span lang="en">Now　/　Founder &amp; CEO</span></div>
+<h2>Agent<em>Voya</em></h2>
+<h3 lang="zh">当 AI 替人上网，网站该如何回应？</h3><h3 lang="en">When AI browses for us, how should a website respond?</h3>
+<p lang="zh">做 StealthRank 时，我研究模型如何读网页。上线自己的产品后，我开始关心另一个问题。哪些 AI 来过我的网站，又读了什么？</p>
+<p lang="en">In my ranking research, I studied how models read web pages. Running my own sites raised a different question. Which agents visited, and what did they take away?</p>
+<p lang="zh">AgentVoya 帮站长识别 AI 流量。访问同一个网址，读者看到原网页，AI 助手可以拿到结构化内容。站长决定开放哪些内容，也可以在给 AI 的回复里加入赞助信息。</p>
+<p lang="en">We’re building AgentVoya to identify AI traffic. At the same URL, readers see the original page and agents can receive structured content. Site owners choose what to share and can include sponsored messages in agent responses.</p>
+<div class="actions"><a class="visit" href="https://agentvoya.com/">agentvoya.com</a><button class="contact"><span lang="zh">联系我</span><span lang="en">Get in touch</span></button></div>
+</div></section>
+</main>
+<aside hidden>
+<button id="prev"><svg><use href="#down"/></svg></button>
+<output></output>
+<button id="next"><svg><use href="#down"/></svg></button>
+</aside>
+<dialog aria-labelledby="who">
+<button class="close">×</button>
+<img src="asset/profile.JPG" width="94" height="94" alt="Yiming Tang" loading="lazy">
+<h2 id="who"><span lang="zh">唐一茗</span><span lang="en">Yiming Tang</span></h2>
+<p lang="zh">想聊聊 AgentVoya、研究或合作？欢迎给我写信。</p><p lang="en">For questions about AgentVoya, research or collaboration, drop me a line.</p>
+<a class="visit" href="mailto:tangyiming510@gmail.com">tangyiming510@gmail.com</a>
+</dialog>
+<dialog id="charm-wall" aria-labelledby="wall-title" aria-describedby="wall-caption">
+  <button type="button" class="close" autofocus>×</button>
+  <h2 id="wall-title"><span lang="zh">Existi 精选成就</span><span lang="en">Existi Charms</span></h2>
+  <p id="wall-caption"><span lang="zh">精选 14 枚 · 点击查看解锁条件</span><span lang="en">14 selections · Choose a Charm to see how to unlock it</span></p>
+  <div class="charms" role="group" aria-labelledby="wall-title">
     <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
       data-label="海边等日出|Catch a Beach Sunrise" data-note="赶上清晨的第一束光。|There for the first shift of light."
       data-rule="拍下海边迎接日出的人，太阳刚好出现在地平线附近。|Show someone at the shore at sunrise, with the sun on or just above the horizon." data-tone="#d8e3e7">
@@ -194,65 +258,6 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
       <img width="100" height="100" src="asset/existi/home-dinner-served.svg" alt="Dinner, Served" loading="lazy">
     </button>
   </div>
-  <div id="wall-caption"><span lang="zh">精选 14 枚 · 点击查看解锁条件</span><span lang="en">14 Charms · Tap to see how to unlock each</span></div>
-</div>
-</section>
-<section id="cost" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
-<div class="engraving" aria-hidden="true"></div>
-<div class="copy">
-<div class="eyebrow"><span lang="zh">开发工具</span><span lang="en">Developer tool</span>　/　2026.04</div>
-<h2>AI Cost <em>Estimator</em></h2>
-<h3 lang="zh">用 AI 写一个应用，到底要花多少钱？</h3><h3 lang="en">What will it cost to build an app with AI?</h3>
-<p lang="zh">我用 AI 编程工具做了一个计算器。开发者输入项目规模、功能复杂度和质量要求，就能比较不同工具和模型的预估费用。它覆盖 27 家供应商的 135 多个模型。</p>
-<p lang="en">I used AI coding tools to build a calculator for their own costs. Developers can compare estimates across 135+ models from 27 providers based on the size, complexity and quality requirements of a project.</p>
-<a class="visit" href="https://ai-cost-estimator.com/">ai-cost-estimator.com</a>
-</div></section>
-<section id="rate" data-group="work" data-date="2026.06" data-name="Rate My AI">
-<div class="engraving" aria-hidden="true"></div>
-<div class="copy">
-<div class="eyebrow"><span lang="zh">评测社区</span><span lang="en">Community</span>　/　2026.06</div>
-<h2>Rate <em>My</em> AI</h2>
-<h3 lang="zh">跑分之外，谁用过它，帮了什么忙？</h3><h3 lang="en">What did the tool actually help you do?</h3>
-<p lang="zh">我做了一个 AI 工具点评社区，让人们分享它在具体任务里节省了多少时间、哪里容易出错，以及自己是否愿意推荐。</p>
-<p lang="en">I built a review community where people share how much time an AI tool saved on a specific task, where it went wrong and whether they would recommend it.</p>
-<p lang="zh">我还设计了社区吉祥物 Remy，给它画了 16 种表情。</p><p lang="en">I also designed Remy, the community mascot, with 16 expressions.</p>
-<a class="visit" href="https://rate-my-ai.com/">rate-my-ai.com</a>
-</div></section>
-<section id="stealthrank" data-group="papers" data-date="2026.07" data-name="StealthRank">
-<div class="engraving" aria-hidden="true"></div>
-<div class="copy paper">
-<div class="eyebrow">ICML 2026 Workshop</div>
-<h2>Stealth<em>Rank</em></h2>
-<h3>LLM Ranking Manipulation via Stealthy Prompt Optimization</h3>
-<p lang="zh">当大模型替人挑选商品时，商家能否只靠改写商品描述，就让自己的商品排到前面？我们在多个模型上验证了这种风险。</p>
-<p lang="en">When a language model recommends products, can a seller move up the list just by changing the description? We showed how this can happen across multiple models.</p>
-<div class="credits"><strong>Yiming Tang</strong>, Yi Fan, Chenxiao Yu, Tiankai Yang, Yue Zhao, Xiyang Hu<br>Trustworthy AI for Good (AI4GOOD) Workshop @ ICML 2026</div>
-<a class="visit" href="https://arxiv.org/abs/2504.05804"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
-</div></section>
-<section id="agentvoya" data-group="work" data-date="现在|Now" data-name="AgentVoya">
-<div class="engraving" aria-hidden="true"></div>
-<div class="copy">
-<div class="eyebrow"><span lang="zh">现在　/　创始人兼首席执行官</span><span lang="en">Now　/　Founder &amp; CEO</span></div>
-<h2>Agent<em>Voya</em></h2>
-<h3 lang="zh">当 AI 替人上网，网站该如何回应？</h3><h3 lang="en">When AI browses for us, how should a website respond?</h3>
-<p lang="zh">做 StealthRank 时，我研究模型如何读网页。上线自己的产品后，我开始关心另一个问题。哪些 AI 来过我的网站，又读了什么？</p>
-<p lang="en">In my ranking research, I studied how models read web pages. Running my own sites raised a different question. Which agents visited, and what did they take away?</p>
-<p lang="zh">AgentVoya 帮站长识别 AI 流量。访问同一个网址，读者看到原网页，AI 助手可以拿到结构化内容。站长决定开放哪些内容，也可以在给 AI 的回复里加入赞助信息。</p>
-<p lang="en">We’re building AgentVoya to identify AI traffic. At the same URL, readers see the original page and agents can receive structured content. Site owners choose what to share and can include sponsored messages in agent responses.</p>
-<div class="actions"><a class="visit" href="https://agentvoya.com/">agentvoya.com</a><button class="contact"><span lang="zh">联系我</span><span lang="en">Get in touch</span></button></div>
-</div></section>
-</main>
-<aside hidden>
-<button id="prev"><svg><use href="#down"/></svg></button>
-<output></output>
-<button id="next"><svg><use href="#down"/></svg></button>
-</aside>
-<dialog aria-labelledby="who">
-<button class="close">×</button>
-<img src="asset/profile.JPG" width="94" height="94" alt="Yiming Tang" loading="lazy">
-<h2 id="who"><span lang="zh">唐一茗</span><span lang="en">Yiming Tang</span></h2>
-<p lang="zh">想聊聊 AgentVoya、研究或合作？欢迎给我写信。</p><p lang="en">For questions about AgentVoya, research or collaboration, drop me a line.</p>
-<a class="visit" href="mailto:tangyiming510@gmail.com">tangyiming510@gmail.com</a>
 </dialog>
 <dialog id="charm-detail" aria-labelledby="charm-name" aria-describedby="charm-rule">
   <button type="button" class="close" autofocus>×</button>

@@ -70,7 +70,7 @@ all('[data-menu]').forEach(button => {
 });
 function translate(){
   $('#toggle').ariaLabel = text('时间线目录|Timeline menu');
-  $('.close').ariaLabel = text('关闭|Close');
+  all('dialog .close').forEach(b => b.ariaLabel = text('关闭|Close'));
   $('nav').ariaLabel = text('主导航|Main navigation');
   $('.tools .contact').ariaLabel = text('联系我|Contact');
   document.title = text('唐一茗 Yiming Tang|Yiming Tang 唐一茗')+' · AgentVoya';
@@ -132,11 +132,14 @@ document.addEventListener('focusin',e => {
   if(trigger && !menu.contains(e.target) && e.target !== trigger) hideMenu();
 });
 all('.contact').forEach(b => b.onclick = () => {hideMenu();dialog.showModal()});
-$('.close').onclick = () => dialog.close();
-dialog.onclick = e => {
-  const r = dialog.getBoundingClientRect();
-  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-};
+all('dialog').forEach(panel => {
+  panel.querySelector('.close').onclick = () => panel.close();
+  panel.addEventListener('click', e => {
+    if (e.target !== panel) return;
+    const r = panel.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panel.close();
+  });
+});
 $('#language').onclick = () => {
   root.lang = root.lang === 'en' ? 'zh-CN' : 'en';
   const url = new URL(location.href);
@@ -286,6 +289,14 @@ translate();measure();go(current,true);
 document.fonts.ready.then(resize);
 
 // The Existi selection is entirely static. Opening a Charm never contacts the app.
+$('#open-charms').onclick = () => {
+  cancel();
+  $('#charm-wall').showModal();
+};
+$('#charm-wall').addEventListener('close', () => {
+  const index = toIndex('#existi');
+  if (pages[index].offsetHeight <= innerHeight + 5) go(index, true);
+});
 const showcase = $('#charm-detail');
 const charms = all('.charms button');
 let selectedCharm = 0;
@@ -298,7 +309,6 @@ function translateWall() {
   }
   $('#charm-prev').ariaLabel = text('上一枚成就|Previous Charm');
   $('#charm-next').ariaLabel = text('下一枚成就|Next Charm');
-  showcase.querySelector('.close').ariaLabel = text('关闭|Close');
 }
 function showCharm(index) {
   selectedCharm = (index + charms.length) % charms.length;
@@ -324,12 +334,6 @@ $('#language').addEventListener('click',translateWall);
 charms.forEach((button,index)=>button.onclick=()=>showCharm(index));
 $('#charm-prev').onclick=()=>showCharm(selectedCharm-1);
 $('#charm-next').onclick=()=>showCharm(selectedCharm+1);
-showcase.querySelector('.close').onclick=()=>showcase.close();
-showcase.addEventListener('click',e=>{
-  if(e.target!==showcase)return;
-  const r=showcase.getBoundingClientRect();
-  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)showcase.close();
-});
 showcase.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){

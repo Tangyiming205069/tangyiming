@@ -212,15 +212,17 @@ aside.end #next svg{border-bottom:1.5px solid currentColor}
 @media(max-width:380px){.overview small{font-size:.83em}}
 /* Existi's archived collection */
 #existi strong{color:var(--ink);white-space:nowrap}
-#existi .collection{background:none;mix-blend-mode:normal;aspect-ratio:auto;pointer-events:auto;width:min(100%,54vh,530px);min-width:0;order:2}
-#existi .copy{min-width:0}
+#existi .actions{flex-wrap:wrap;gap:4px clamp(16px,2vw,32px);margin-top:clamp(14px,2.6vh,28px)}
+#existi .visit{margin:0}
+#charm-wall{width:min(92vw,74dvh,560px);max-height:93dvh;padding:clamp(22px,4.5dvh,40px) clamp(15px,4vw,36px);background:var(--paper);overscroll-behavior:contain}
+#wall-title{font-size:clamp(1.6rem,4vw,2.1rem);margin:6px 26px 8px;letter-spacing:-.025em}
+#wall-caption{font-size:.9rem;color:var(--muted);line-height:1.5;margin-bottom:clamp(14px,3dvh,28px);text-wrap:balance}
 .charms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(7px,1.15vw,19px) 0}
 .charms button{grid-column:span 2;position:relative;display:grid;place-items:center;aspect-ratio:1.06;border-radius:20%}
 .charms button:first-child,.charms button:nth-child(12){grid-column:2 / span 2}
-.charms img{width:85%;height:auto;display:block;transition:transform .38s var(--ease),filter .38s var(--ease)}
+.charms img{width:85%;height:auto;border-radius:0;display:block;transition:transform .38s var(--ease),filter .38s var(--ease)}
 .charms button:is(:hover,:focus-visible) img{transform:translateY(-5%) scale(1.13) rotate(-4deg);filter:drop-shadow(0 7px 6px #151e451f)}
 .charms button:active img{transform:scale(.95)}
-#wall-caption{margin-top:1.3rem;color:#596279;text-align:center;line-height:1.5;font-size:.9rem}
 html:has(dialog[open]){overflow:hidden}
 #charm-detail{width:min(91vw,448px);max-height:92dvh;background:var(--paper);padding:0;border:none;overscroll-behavior:contain;box-shadow:0 24px 95px #06143c30}
 #charm-detail .close{position:absolute;z-index:2;top:14px;right:14px;line-height:1;border-radius:50%;background:#fff9;width:38px;height:38px}
@@ -238,26 +240,17 @@ html:has(dialog[open]){overflow:hidden}
 .charm-nav svg{width:19px;height:19px;transform:rotate(90deg)}
 #charm-next svg{transform:rotate(-90deg)}
 @media(max-width:760px){
-  #existi .collection{width:min(100%,325px)}
-  #existi{gap:22px}
+  #existi .actions{margin-top:12px}
+  #existi .visit{font-size:.94rem}
   #existi h3{margin:.72em 0 .55em}
   #existi p{line-height:1.55;margin-top:.7em}
-  #existi .visit{margin-top:10px}
-  .charms{gap:1px 0}
-  .charms img{width:80%}
-  #wall-caption{margin-top:12px;font-size:.845rem;text-wrap:balance}
   .charm-info{padding-inline:22px}
 }
-@media(max-width:760px) and (max-height:830px){
-  #existi{gap:15px;padding-bottom:24px}
-  #existi .collection{width:min(100%,44svh)}
-  .charms{grid-template-columns:repeat(10,minmax(0,1fr))}
-  .charms button:first-child,.charms button:nth-child(12){grid-column:span 2}
-  .charms button:nth-child(6){grid-column:2 / span 2}
-  #wall-caption{margin-top:6px}
+@media(max-height:480px){
+  #charm-wall{width:min(92vw,420px)}
 }
-@media(max-width:760px) and (max-height:700px){
-  #existi p{font-size:.94rem;line-height:1.47}
-  #existi .eyebrow{margin-bottom:8px}
-  #existi h3{margin-top:.5em}
+@media(max-width:760px) and (max-height:740px){
+  #existi{gap:16px;padding-bottom:20px}
+  #existi .engraving{width:min(48vw,22svh)}
+  #existi p{font-size:.95rem;line-height:1.48}
 }
