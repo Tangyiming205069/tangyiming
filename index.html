@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071c28">
+<meta name="theme-color" content="#fafaf9">
 <title>唐一茗 Yiming Tang · AgentVoya</title>
 <meta name="description" content="唐一茗，AgentVoya 创始人、百度 AI 算法工程师。Yiming Tang, founder of AgentVoya and AI engineer at Baidu. Research, work and products.">
 <meta property="og:title" content="Yiming Tang · 唐一茗">
 <meta property="og:description" content="AgentVoya · Baidu · USC · UC Irvine">
-<meta property="og:image" content="https://tangyiming205069.github.io/tangyiming/asset/voyage.webp">
-<link rel="icon" href="asset/yt.svg">
-<link rel="preload" href="asset/voyage.webp" as="image">
-<link rel="stylesheet" href="timeline.css">
+<link rel="icon" href="asset/yt.svg?v=2">
+<link rel="stylesheet" href="timeline.css?v=2">
 <script>
 const language = new URLSearchParams(location.search).get('lang');
 if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) document.documentElement.lang = 'en';
 </script>
-<script src="timeline.js" defer></script>
+<script src="timeline.js?v=2" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -27,9 +25,9 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <header>
-<a class="logo" href="#intro" aria-label="Yiming Tang"><img src="asset/yt.svg" alt="YT" width="61" height="46"></a>
+<a class="logo" href="#intro" aria-label="Yiming Tang"><img src="asset/yt.svg?v=2" alt="YT" width="61" height="46"></a>
 <nav id="links">
-<a href="#intro"><span lang="zh">首页</span><span lang="en">Home</span></a>
+<a href="#intro"><span lang="zh">总览</span><span lang="en">Overview</span></a>
 <button data-menu="life"><span lang="zh">经历</span><span lang="en">Journey</span></button>
 <button data-menu="papers"><span lang="zh">论文</span><span lang="en">Papers</span></button>
 <button data-menu="work"><span lang="zh">作品</span><span lang="en">Projects</span></button>
@@ -43,14 +41,27 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <div id="menu" hidden></div>
 </header>
 <main>
-<section id="intro" data-art="voyage" data-date="序章|Intro" data-name="唐一茗|Yiming Tang" class="active">
+<svg id="line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path class="future"/><path class="past"/>
+<g id="traveller"><circle r="16" fill="#3153fa" opacity=".12"/><circle r="9" fill="#fff" stroke="#3153fa" stroke-width="1.5"/><circle r="5" fill="#2549ee"/></g>
+</svg>
+<section id="intro" data-date="总览|Overview" data-name="唐一茗|Yiming Tang" class="active">
+<div id="silk" aria-hidden="true"><svg viewBox="0 0 800 800" preserveAspectRatio="none"></svg></div>
+<a class="period" href="#irvine"><span lang="zh">2017 — 至今</span><span lang="en">2017 — Present</span></a>
+<a id="start" href="#irvine"><svg><use href="#down"/></svg><span lang="zh">向下滚动</span><span lang="en">Scroll down</span></a>
 <div class="copy">
 <div class="eyebrow">唐一茗</div>
-<h1>Yiming <em>Tang</em></h1>
-<p lang="zh">百度 AI 算法工程师 · <a href="#agentvoya">AgentVoya</a> 创始人</p>
-<p lang="en">AI engineer at Baidu. Founder of <a href="#agentvoya">AgentVoya</a>.</p>
-<p lang="zh">我帮站长识别 AI 访客，决定向它们开放哪些内容、如何获得收入。</p>
-<p lang="en">I help site owners identify AI visitors, choose what to share and earn from that traffic.</p>
+<h1>Yiming <em>Tang</em><span>.</span></h1>
+<p lang="zh"><a href="#agentvoya">AgentVoya</a> 创始人 <i>·</i> 百度 AI 算法工程师</p>
+<p lang="en">Founder of <a href="#agentvoya">AgentVoya</a> <i>·</i> AI engineer at Baidu</p>
+<div class="overview">
+<div><span lang="zh">教育</span><span lang="en">Education</span>
+<div><a href="#irvine"><span lang="zh">加州大学欧文分校 <small>UCI</small></span><span lang="en">UC Irvine</span></a><i> / </i><a href="#usc"><span lang="zh">南加州大学 <small>USC</small></span><span lang="en">USC</span></a></div></div>
+<div><span lang="zh">论文</span><span lang="en">Papers</span>
+<div><a href="#m3pt">M3PT <span class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2h14v2h4v3c0 4-2.8 7-6.5 7.3A7 7 0 0 1 13 16v3h3l1 2v1H7v-1l1-2h3v-3a7 7 0 0 1-3.5-1.7C3.8 14 1 11 1 7V4h4zm0 4H3v1q0 3.6 3 4.8A13 13 0 0 1 5 6zm14 0a13 13 0 0 1-1 5.8q3-1.2 3-4.8V6z"/></svg>Best Paper Award</span></a><i> / </i><a href="#stealthrank">StealthRank</a></div></div>
+<div><span lang="zh">作品</span><span lang="en">Projects</span>
+<div><a href="#nihil">Nihil</a><i> / </i><a href="#cost">AI Cost Estimator</a><i class="join"> / </i><span class="break"></span><a href="#rate">Rate My AI</a><i> / </i><a href="#agentvoya">AgentVoya</a></div></div>
+</div>
 <div class="social">
 <a href="https://github.com/Tangyiming205069" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
 <a href="https://scholar.google.com/citations?user=xjnBJ4UAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#scholar"/></svg></a>
@@ -58,37 +69,41 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <a href="mailto:tangyiming510@outlook.com" aria-label="tangyiming510@outlook.com" title="tangyiming510@outlook.com"><svg><use href="#mail"/></svg></a>
 </div>
 </div></section>
-<section id="irvine" data-art="coast" data-group="life" data-date="2017" data-name="加州大学欧文分校|UC Irvine">
+<section id="irvine" data-group="life" data-date="2017" data-name="加州大学欧文分校|UC Irvine">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">本科</span><span lang="en">Education</span>　/　2017.09 – 2021.12</div>
-<h2 lang="zh">加州大学欧文分校</h2><h2 lang="en">UC <em>Irvine</em></h2>
+<h2 lang="zh">加州大学欧文分校</h2><div class="school" lang="zh" dir="ltr">University of California, Irvine</div><h2 lang="en">University of California, Irvine</h2>
 <h3 lang="zh">计算机科学与商业信息管理 · 理学学士</h3><h3 lang="en">B.S. in Computer Science and Business Information Management</h3>
-<p lang="zh">我在这里同时学了计算机和商业。2020 年，我跟随哈佛大学的 Pavlos Protopapas 教授研究序列模型，从头搭建机器翻译和情感分析模型。</p>
-<p lang="en">At the University of California, Irvine, I studied computing alongside business. In 2020, I worked with Harvard’s Pavlos Protopapas on sequence models, building machine translation and sentiment analysis systems from scratch.</p>
+<p lang="zh">2020 年，我跟随哈佛大学 <small>Harvard University</small> 的 Pavlos Protopapas 教授研究序列模型，从头搭建机器翻译和情感分析模型。</p>
+<p lang="en">In 2020, I worked with Harvard’s Pavlos Protopapas on sequence models, building machine translation and sentiment analysis systems from scratch.</p>
 <p lang="zh">2021 年暑期，我在重庆南华中天做全栈开发实习，为市场监管部门开发数据管理工具。</p>
-<p lang="en">The following summer, I interned as a full-stack developer at Nanhua Zhongtian in Chongqing, building data tools for market regulators.</p>
+<p lang="en">In the summer of 2021, I interned as a full-stack developer at Nanhua Zhongtian in Chongqing, building data tools for market regulators.</p>
 </div></section>
-<section id="usc" data-art="campus" data-group="life" data-date="2022" data-name="南加州大学|USC">
+<section id="usc" data-group="life" data-date="2022" data-name="南加州大学|USC">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">硕士</span><span lang="en">Education</span>　/　2022.08 – 2024.05</div>
-<h2 lang="zh">南加州大学</h2><h2 lang="en">Southern <em>California</em></h2>
-<h3 lang="zh">计算机科学 · 理学硕士</h3><h3 lang="en">M.S. in Computer Science, University of Southern California</h3>
-<p lang="zh">在南加大的 GLAMOR 实验室，我和 Jesse Thomason 教授研究一个具体的问题。几个人围坐吃饭时，机器人怎样判断什么时候适合递出下一口食物？</p>
+<h2 lang="zh">南加州大学</h2><div class="school" lang="zh" dir="ltr">University of Southern California</div><h2 lang="en">University of Southern California</h2>
+<h3 lang="zh">计算机科学 · 理学硕士</h3><h3 lang="en">M.S. in Computer Science</h3>
+<p lang="zh">在南加大的 GLAMOR 实验室，我和 Jesse Thomason 教授一起研究喂食辅助。几个人围坐吃饭时，机器人怎样判断什么时候适合递出下一口食物？</p>
 <p lang="en">In USC’s GLAMOR Lab, I worked with Jesse Thomason on a question about assisted feeding. When people eat together, how can a robot tell when someone is ready for the next bite?</p>
-<p lang="zh">我也研究了如何结合声音、画面和文字来识别情绪。毕业后，我与加州大学戴维斯分校的研究团队合作分析短视频，也在南加大研究大模型搜索排序。</p>
+<p lang="zh">我也研究了如何结合声音、画面和文字来识别情绪。毕业后，我与加州大学戴维斯分校 <small>University of California, Davis</small> 的研究团队合作分析短视频，也在南加大研究大模型搜索排序。</p>
 <p lang="en">I also explored how speech, images and text work together in emotion recognition. After graduation, I studied short-form video with researchers at UC Davis and language model ranking at USC.</p>
 </div></section>
-<section id="m3pt" data-art="research" data-group="papers" data-date="2025.05" data-name="M3PT">
+<section id="m3pt" data-group="papers" data-date="2025.05" data-name="M3PT · 最佳论文奖|M3PT · Best Paper Award">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy paper">
-<div class="eyebrow"><span>ICRA 2025 Workshop</span> <span aria-hidden="true"> · </span><span lang="zh">最佳论文奖</span><span lang="en">Best Paper Award</span></div>
-<h2>M3PT</h2>
+<div class="eyebrow">ICRA 2025 Workshop</div>
+<h2>M3PT</h2><div class="honor"><span class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2h14v2h4v3c0 4-2.8 7-6.5 7.3A7 7 0 0 1 13 16v3h3l1 2v1H7v-1l1-2h3v-3a7 7 0 0 1-3.5-1.7C3.8 14 1 11 1 7V4h4zm0 4H3v1q0 3.6 3 4.8A13 13 0 0 1 5 6zm14 0a13 13 0 0 1-1 5.8q3-1.2 3-4.8V6z"/></svg>Best Paper Award</span><span lang="zh">最佳论文奖</span></div>
 <h3>A Transformer for Multimodal, Multi-Party Social Signal Prediction with Person-aware Blockwise Attention</h3>
 <p lang="zh">我们让一个模型同时观察餐桌上每个人的姿态、动作和对话，从而更准确地预测谁会开口说话、谁会吃下一口。</p>
 <p lang="en">We combined posture, movement and conversation in a single model to better predict speaking and bite timing during shared meals.</p>
 <div class="credits"><strong>Yiming Tang</strong>, Abrar Anwar, Jesse Thomason<br>The 2nd Workshop on Nonverbal Cues for Human-Robot Cooperative Intelligence @ ICRA 2025</div>
 <a class="visit" href="https://arxiv.org/abs/2501.13416"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
 </div></section>
-<section id="baidu" data-art="city" data-group="life" data-date="2025.08" data-name="百度|Baidu">
+<section id="baidu" data-group="life" data-date="2025.08" data-name="百度|Baidu">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">工作　/　2025.08 – 至今</span><span lang="en">Work　/　Aug 2025 – Present</span></div>
 <h2 lang="zh">百度</h2><h2 lang="en">Baidu</h2>
@@ -96,7 +111,8 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="zh">在百度百看，我负责把算法从实验带到线上。我搭建训练数据流程，做清洗、标注和质量验证，也负责训练模型、评估效果和优化推理效率。</p>
 <p lang="en">I take models from experiments to production at Baidu Baikan. I build pipelines to clean, label and validate training data, then train the models, evaluate their performance and make inference more efficient.</p>
 </div></section>
-<section id="nihil" data-art="sky" data-group="work" data-date="2026.02" data-name="Nihil">
+<section id="nihil" data-group="work" data-date="2026.02" data-name="Nihil">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">独立产品</span><span lang="en">Independent project</span>　/　2026.02</div>
 <h2>Nihil</h2>
@@ -107,7 +123,8 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="en">Their feedback shaped the redesign. I created a name, story and icon for each of 991 achievements.</p>
 <a class="visit" href="https://modelscope.cn/learn/5870"><span lang="zh">查看万象初版</span><span lang="en">Explore Omniverse</span></a>
 </div></section>
-<section id="cost" data-art="lab" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
+<section id="cost" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">开发工具</span><span lang="en">Developer tool</span>　/　2026.04</div>
 <h2>AI Cost <em>Estimator</em></h2>
@@ -116,7 +133,8 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="en">I used AI coding tools to build a calculator for their own costs. Developers can compare estimates across 135+ models from 27 providers based on the size, complexity and quality requirements of a project.</p>
 <a class="visit" href="https://ai-cost-estimator.com/">ai-cost-estimator.com</a>
 </div></section>
-<section id="rate" data-art="reviews" data-group="work" data-date="2026.06" data-name="Rate My AI">
+<section id="rate" data-group="work" data-date="2026.06" data-name="Rate My AI">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">评测社区</span><span lang="en">Community</span>　/　2026.06</div>
 <h2>Rate <em>My</em> AI</h2>
@@ -126,7 +144,8 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="zh">我还设计了社区吉祥物 Remy，给它画了 16 种表情。</p><p lang="en">I also designed Remy, the community mascot, with 16 expressions.</p>
 <a class="visit" href="https://rate-my-ai.com/">rate-my-ai.com</a>
 </div></section>
-<section id="stealthrank" data-art="ranking" data-group="papers" data-date="2026.07" data-name="StealthRank">
+<section id="stealthrank" data-group="papers" data-date="2026.07" data-name="StealthRank">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy paper">
 <div class="eyebrow">ICML 2026 Workshop</div>
 <h2>Stealth<em>Rank</em></h2>
@@ -136,23 +155,24 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <div class="credits"><strong>Yiming Tang</strong>, Yi Fan, Chenxiao Yu, Tiankai Yang, Yue Zhao, Xiyang Hu<br>Trustworthy AI for Good (AI4GOOD) Workshop @ ICML 2026</div>
 <a class="visit" href="https://arxiv.org/abs/2504.05804"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
 </div></section>
-<section id="agentvoya" data-art="beacon" data-group="work" data-date="现在|Now" data-name="AgentVoya">
+<section id="agentvoya" data-group="work" data-date="现在|Now" data-name="AgentVoya">
+<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">现在　/　创始人兼首席执行官</span><span lang="en">Now　/　Founder &amp; CEO</span></div>
 <h2>Agent<em>Voya</em></h2>
 <h3 lang="zh">当 AI 替人上网，网站该如何回应？</h3><h3 lang="en">When AI browses for us, how should a website respond?</h3>
-<p lang="zh">研究搜索排序时，我关心模型如何读网页。等我自己成了站长，我更想知道，哪些 AI 来过我的网站？它们读了什么？</p>
+<p lang="zh">做 StealthRank 时，我研究模型如何读网页。上线自己的产品后，我开始关心另一个问题。哪些 AI 来过我的网站，又读了什么？</p>
 <p lang="en">In my ranking research, I studied how models read web pages. Running my own sites raised a different question. Which agents visited, and what did they take away?</p>
 <p lang="zh">AgentVoya 帮站长识别 AI 流量。访问同一个网址，读者看到原网页，AI 助手可以拿到结构化内容。站长决定开放哪些内容，也可以在给 AI 的回复里加入赞助信息。</p>
 <p lang="en">We’re building AgentVoya to identify AI traffic. At the same URL, readers see the original page and agents can receive structured content. Site owners choose what to share and can include sponsored messages in agent responses.</p>
 <div class="actions"><a class="visit" href="https://agentvoya.com/">agentvoya.com</a><button class="contact"><span lang="zh">联系我</span><span lang="en">Get in touch</span></button></div>
 </div></section>
 </main>
-<footer hidden>
-<button id="advance"><span class="ring"><svg><use href="#down"/></svg></span><span id="hint"></span></button>
-<div id="rail"><div class="track"><div></div></div></div>
-<div class="count"><span id="number">01</span><i>/</i>10</div>
-</footer>
+<aside hidden>
+<button id="prev"><svg><use href="#down"/></svg></button>
+<output></output>
+<button id="next"><svg><use href="#down"/></svg></button>
+</aside>
 <dialog aria-labelledby="who">
 <button class="close">×</button>
 <img src="asset/profile.JPG" width="94" height="94" alt="Yiming Tang" loading="lazy">

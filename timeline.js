@@ -6,7 +6,6 @@ const pages = all('section');
 const last = pages.length - 1;
 const menu = $('#menu');
 const dialog = $('dialog');
-const rail = $('#rail');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const text = value => {
   const [zh, en] = value.split('|');
@@ -18,28 +17,50 @@ const anchor = i => '#' + pages[i].id;
 const nameOf = i => text(pages[i].dataset.name);
 const dateOf = i => text(pages[i].dataset.date);
 let current = toIndex(location.hash);
-let step = 0, trigger, settled, frame, motion;
-const scenes = [], stops = [];
-const photos = {voyage:71,coast:84,city:77,campus:80,ranking:79,sky:78,research:77,reviews:76,lab:82,beacon:86};
-history.scrollRestoration = 'manual';
-pages.forEach((page,i) => {
-  const scene = document.createElement('div');
-  scene.className = 'scene';
-  const image = new Image();
-  image.alt = '';
-  if (i !== current) image.fetchPriority = 'low';
-  image.src = 'asset/' + page.dataset.art + '.webp';
-  scene.style.setProperty('--mobile', photos[page.dataset.art] + '%');
-  scene.append(image);
-  page.prepend(scene);
-  scenes.push(scene);
-  const a = document.createElement('a');
-  a.className = 'stop';
-  a.href = anchor(i);
-  a.innerHTML = '<b></b><span></span>';
-  rail.append(a);
-  stops.push(a);
+let trigger, settle, nodes=[], positions=[], points=[], lengths=[], target, animation, redraw;
+const ns = 'http://www.w3.org/2000/svg';
+const line = $('#line'), past = $('.past'), marker = $('#traveller');
+const artwork = $('#silk svg');
+const narrow = matchMedia('(max-width:760px)');
+const el = (tag,props,parent) => {
+  const item=document.createElementNS(ns,tag);
+  for (const [key,value] of Object.entries(props)) item.setAttribute(key,value);
+  parent.appendChild(item);
+  return item;
+};
+
+// Each strand follows the same knots, narrowing into the one path that runs
+// through the real positions of all the events in the document.
+const bundle = el('g',{fill:'none','stroke-linecap':'round'},artwork);
+const strands=[];
+for(let k=0;k<=105;k++){
+  const u=k/105;
+  const path=el('path',{stroke:'hsl('+(232-12*u)+' 90% '+(44+23*u)+'%)',
+    'stroke-width':1.15,opacity:.85-.25*u},bundle);
+  strands.push(path);
+}
+function drawSilk(a=0){
+  strands.forEach((strand,k) => {
+    const t=k/(strands.length-1), w=Math.sin(t*Math.PI), s=Math.sin(2*t*Math.PI);
+    strand.setAttribute('d',[
+      'M',895,43+256*t,
+      'C',633-104*t,32+74*t,560-38*t,175+360*t,350+65*t,284+260*t+32*s,
+      'C',140+103*t,393+160*t+64*s,22+92*t,288-180*t,197+68*t,156+10*t+50*w,
+      'C',372+44*t,24+200*t+100*w,635-96*t,100+50*t,617-23*t,362+48*t,
+      'C',599+50*t,624+158*t,274+46*t,645-134*t+35*s+38*a,109-5*t,694-24*t,
+      'C',26+9*t,718+31*t-17*s-19*a,0,754,0,800
+    ].map(n=>typeof n==='number'?n.toFixed(2):n).join(' '));
+  });
+}
+drawSilk();
+pages.slice(1).forEach((p,i)=>{
+  const art=p.querySelector('.engraving');
+  art.style.setProperty('--col',i%3*50+'%');
+  art.style.setProperty('--row',Math.floor(i/3)*50+'%');
+  nodes.push(el('circle',{class:'node',r:5},line));
 });
+line.append(marker);
+history.scrollRestoration='manual';
 all('a[href^="https:"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 dialog.append($('.social').cloneNode(true));
 dialog.lastElementChild.style.justifyContent = 'center';
@@ -47,38 +68,27 @@ all('[data-menu]').forEach(button => {
   button.setAttribute('aria-controls','menu');
   button.setAttribute('aria-expanded','false');
 });
-function translate() {
+function translate(){
   $('#toggle').ariaLabel = text('时间线目录|Timeline menu');
   $('.close').ariaLabel = text('关闭|Close');
   $('nav').ariaLabel = text('主导航|Main navigation');
   $('.tools .contact').ariaLabel = text('联系我|Contact');
-  document.title = text('唐一茗 Yiming Tang|Yiming Tang 唐一茗') + ' · AgentVoya';
-  stops.forEach((a,i) => {
-    a.lastElementChild.textContent = dateOf(i);
-    a.title = a.ariaLabel = dateOf(i) + ' · ' + nameOf(i);
-  });
+  document.title = text('唐一茗 Yiming Tang|Yiming Tang 唐一茗')+' · AgentVoya';
   update();
 }
-function update() {
-  pages.forEach((page,i) => {
-    const on = i === current;
-    page.classList.toggle('active',on);
-    page.inert = !on;
-    stops[i].classList.toggle('current',on);
-    stops[i].classList.toggle('past',i < current);
-    if (on) stops[i].setAttribute('aria-current','step');
-    else stops[i].removeAttribute('aria-current');
-  });
-  all('nav>*').forEach(el => el.classList.toggle('current',
-    el.hash === anchor(current) || (el.dataset.menu === pages[current].dataset.group && current !== last && !!el.dataset.menu)));
-  $('#number').textContent = String(current+1).padStart(2,'0');
-  $('#advance').ariaLabel = $('#hint').textContent = current === last ? text('回到首页|Back to top') : text('向下滚动|Scroll down');
-  $('.ring').style.transform = current === last ? 'rotate(180deg)' : '';
-  $('#advance').title = nameOf((current+1)%pages.length);
+function update(){
+  all('nav>*').forEach(a=>a.classList.toggle('current',a.hash===anchor(current) ||
+    (!!a.dataset.menu && a.dataset.menu===pages[current].dataset.group && current!==last)));
+  $('aside').hidden=current===0;
+  $('aside').classList.toggle('end',current===last);
+  $('#prev').title=$('#prev').ariaLabel=nameOf(Math.max(0,current-1));
+  $('#next').title=$('#next').ariaLabel=nameOf((current+1)%pages.length);
+  if(current===last)$('#next').title=$('#next').ariaLabel=text('回到总览|Back to overview');
+  $('output').textContent=current+' / '+last;
 }
-function setURL() {
-  const url = new URL(location.href);
-  url.hash = current ? anchor(current) : '';
+function setURL(){
+  const url=new URL(location.href);
+  url.hash=current?anchor(current):'';
   history.replaceState(null,'',url);
 }
 function hideMenu(focus=false) {
@@ -107,7 +117,7 @@ function showMenu(button) {
   });
   menu.hidden = false;
   const box = button.getBoundingClientRect();
-  menu.style.left = box.x + box.width/2 - $('header').getBoundingClientRect().x + 'px';
+  menu.style.left = box.x + box.width/2 + 'px';
   menu.querySelector('a').focus({preventScroll:true});
 }
 all('[data-menu],#toggle').forEach(b => b.onclick = () => showMenu(b));
@@ -133,122 +143,144 @@ $('#language').onclick = () => {
   url.searchParams.set('lang',root.lang.slice(0,2));
   history.replaceState(null,'',url);
   translate();
-  $('.active .copy').scrollTop = 0;
+  measure();go(current,true);
 };
-$('#advance').onclick = () => go((current+1)%pages.length);
+$('#prev').onclick=()=>go(current-1);
+$('#next').onclick=()=>go((current+1)%pages.length);
 
-// Keep a native scroll surface for touch, scrollbars and assistive technology.
-// Only two photographs and their text layers participate in each dissolve.
-const visible = new Set();
-function paint(from,to,t) {
-  const direction = Math.sign(to-from);
-  for (const i of visible) {
-    if (i !== from && i !== to) {
-      scenes[i].style.visibility = pages[i].lastElementChild.style.visibility = 'hidden';
-      visible.delete(i);
+// A single measured Bézier path. The tip moves forward or backward by arc
+// length, so it stays attached even where the line curves between stops.
+function measure(){
+  const origin=$('#silk').getBoundingClientRect();
+  const start=origin.bottom+scrollY;
+  const x=origin.left;
+  positions=pages.map((p,i)=>i ? Math.min(document.documentElement.scrollHeight-innerHeight,
+    p.offsetTop+Math.max(0,(p.offsetHeight-innerHeight)/2)):0);
+  points=pages.map((p,i)=>i ? p.offsetTop+p.offsetHeight*.5 : start);
+  let d='M '+x+' '+start;
+  lengths=[0];
+  for(let i=1;i<=last;i++){
+    const top=points[i-1],height=points[i]-top;
+    const wave=(narrow.matches?Math.min(14,innerWidth*.034):Math.min(innerWidth*.044,80))*(i%2===0?-1:1);
+    d+=' C '+x+' '+(top+height*.38)+', '+(x+wave)+' '+(top+height*.3)+', '+(x+wave*.5)+' '+(top+height*.5)
+      +' S '+x+' '+(top+height*.82)+', '+x+' '+points[i];
+    past.setAttribute('d',d);
+    lengths.push(past.getTotalLength());
+    nodes[i-1].setAttribute('cx',x);
+    nodes[i-1].setAttribute('cy',points[i]);
+  }
+  $('.future').setAttribute('d',d);
+  past.style.strokeDasharray=lengths[last]+' '+lengths[last];
+}
+let prevSilk=0;
+function render(){
+  redraw=0;
+  const y=Math.max(0,scrollY);
+  let i=1;
+  while(i<last && positions[i]<y)i++;
+  const t=Math.min(1,Math.max(0,(y-positions[i-1])/Math.max(1,positions[i]-positions[i-1])));
+  const distance=lengths[i-1]+(lengths[i]-lengths[i-1])*t;
+  past.style.strokeDashoffset=lengths[last]-distance;
+  const pt=past.getPointAtLength(distance);
+  marker.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+  const active=t<.5?i-1:i;
+  if(active!==current){current=active;update()}
+  nodes.forEach((dot,j)=>dot.classList.toggle('done',distance>=lengths[j+1]-1));
+  if(!reduced.matches){
+    const phase=Math.min(1,y/innerHeight);
+    if(Math.abs(phase-prevSilk)>.008 || phase===0 && prevSilk!==0){
+      drawSilk(phase);prevSilk=phase;
     }
+    pages.slice(1).forEach((p,n)=>{
+      const offset=(positions[n+1]-y)/innerHeight;
+      const raw=Math.max(-1,Math.min(1,offset));
+      const strength=Math.max(0,Math.abs(raw)-.08);
+      const drift=raw*strength;
+      const copy=p.querySelector('.copy'), art=p.querySelector('.engraving');
+      const opacity=1-(narrow.matches ? .35 : .76)*strength;
+      copy.style.opacity=art.style.opacity=opacity;
+      copy.style.transform='translate3d(0,'+drift*42+'px,0)';
+      art.style.transform='translate3d(0,'+(-drift*60)+'px,0) scale('+(1-.105*strength)+')';
+    });
   }
-  for(const i of new Set([from,to])) {
-    const entering = i === to;
-    const scene = scenes[i];
-    const copy = pages[i].lastElementChild;
-    const d = direction * (entering ? 1-t : -t);
-    const alpha = entering ? t : 1-t;
-    visible.add(i);
-    scene.style.visibility = 'visible';
-    scene.style.zIndex = entering ? '2' : '1';
-    scene.style.opacity = entering ? t : 1;
-    scene.firstChild.style.transform = 'translate3d(0,' + (2.6*d) + '%,0) scale(' + (1.002+Math.abs(d)*.084) + ')';
-    copy.style.visibility = alpha > .18 ? 'visible' : 'hidden';
-    copy.style.opacity = Math.max(0,(alpha-.30)/.70);
-    copy.style.transform = 'translate3d(0,calc(-50% + ' + d*11 + 'vh),0)';
-    copy.style.filter = alpha > .98 ? '' : 'blur(' + 5*(1-alpha) + 'px)';
+}
+function cancel(){
+  cancelAnimationFrame(animation);animation=0;target=undefined;
+}
+function go(index,instant=false){
+  hideMenu();cancel();
+  target=clamp(index);
+  const page=pages[target];
+  const start=scrollY, end=page.offsetHeight>innerHeight+5 ? page.offsetTop : positions[target], gap=end-start;
+  if(instant || reduced.matches || Math.abs(gap)<2){
+    window.scrollTo(0,end);render();setURL();cancel();return;
   }
-  rail.style.setProperty('--progress',((from+(to-from)*t)/last*100)+'%');
-}
-function rest() {paint(current,current,1)}
-function finish() {
-  cancelAnimationFrame(frame);
-  motion = null;
-  rest();
-}
-function go(index,instant=false) {
-  hideMenu();
-  clearTimeout(settled);
-  const from = current;
-  current = clamp(index);
-  if(from !== current) pages[current].lastElementChild.scrollTop = 0;
-  update();
-  setURL();
-  cancelAnimationFrame(frame);
-  window.scrollTo(0,step*current);
-  if(instant || from === current || reduced.matches) return finish();
-  const start = performance.now();
-  motion = {from};
-  function tick(now) {
-    const u = Math.max(0,Math.min(1,(now-start)/920));
-    const t = u*u*u*(10+u*(-15+6*u));
-    if(u < 1) {
-      paint(from,current,t);
-      frame = requestAnimationFrame(tick);
-    } else finish();
+  const duration=Math.min(1650,320+Math.min(1,Math.abs(gap)/innerHeight)*365+Math.abs(gap)/innerHeight*155);
+  const time=performance.now();
+  function move(now){
+    const u=Math.min(1,Math.max(0,(now-time)/duration));
+    const ease=u*u*u*(10+u*(-15+6*u));
+    window.scrollTo(0,start+gap*ease);
+    if(u<1) animation=requestAnimationFrame(move);
+    else{cancel();render();setURL()}
   }
-  tick(start);
+  animation=requestAnimationFrame(move);
 }
-function resize() {
-  step = pages[0].getBoundingClientRect().height;
-  go(current,true);
+function resize(){
+  measure();render();
 }
 window.addEventListener('resize',resize);
-window.addEventListener('hashchange',() => go(toIndex(location.hash)));
-window.addEventListener('scroll',() => {
-  const position = clamp(scrollY / step);
-  if (Math.abs(position-current)*step < 1.1 && motion) return;
-  if(motion) finish();
-  const next = Math.round(position);
-  if(next !== current) {current=next;update();hideMenu()}
-  if(reduced.matches || Math.abs(position-current)*step < 1.1) rest();
-  else paint(Math.floor(position),Math.ceil(position),position%1);
-  clearTimeout(settled);
-  settled = setTimeout(setURL,160);
+window.addEventListener('hashchange',()=>go(toIndex(location.hash)));
+window.addEventListener('scroll',()=>{
+  if(!redraw)redraw=requestAnimationFrame(render);
+  clearTimeout(settle);settle=setTimeout(setURL,125);
 },{passive:true});
-function canScroll(el,direction) {
-  return el.scrollHeight > el.clientHeight + 2 && (direction > 0 ?
-    el.scrollTop+el.clientHeight < el.scrollHeight-2 : el.scrollTop > 2);
+// Tiny swipes can stop between sections. Settle near a node on touch devices,
+// leaving the middle of any long entry available for normal reading.
+let touching=false, snapTimer;
+window.addEventListener('touchstart',()=>{touching=true;clearTimeout(snapTimer);cancel()},{passive:true});
+function settleTouch(){
+  clearTimeout(snapTimer);
+  if(!touching&&!animation&&narrow.matches&&!reduced.matches){
+    snapTimer=setTimeout(()=>{
+      if(touching||animation||!menu.hidden||dialog.open)return;
+      const page=pages[current];
+      const gap=Math.abs(scrollY-page.offsetTop);
+      if(gap>3&&gap<innerHeight*.34&&page.offsetHeight<=innerHeight+3)go(current);
+    },140);
+  }
 }
-let accumulated=0,lastWheel=0,cooldown=0;
-window.addEventListener('wheel',e => {
-  if(dialog.open || e.ctrlKey || e.metaKey || !menu.hidden || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-  if(e.target.closest('.copy') && canScroll($('.active .copy'),e.deltaY)) return;
+window.addEventListener('scroll',settleTouch,{passive:true});
+window.addEventListener('touchend',()=>{touching=false;settleTouch()},{passive:true});
+window.addEventListener('touchcancel',()=>{touching=false},{passive:true});
+let prevWheel=0,delta=0,lock=0;
+window.addEventListener('wheel',e=>{
+  if(dialog.open||!menu.hidden||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(narrow.matches||reduced.matches||pages[current].offsetHeight>innerHeight+5){
+    cancel();return;
+  }
   e.preventDefault();
-  const now = performance.now();
-  const gap = now-lastWheel;
-  lastWheel=now;
-  if(now<cooldown || (gap<95 && Math.abs(e.deltaY)<12 && now-cooldown<350)) return;
-  if(gap>150 || Math.sign(accumulated)!==Math.sign(e.deltaY)) accumulated=0;
-  accumulated+=e.deltaY*(e.deltaMode ? 32 : 1);
-  if(Math.abs(accumulated)>=30) {
-    const next = clamp(current+Math.sign(accumulated));
-    accumulated=0;
-    if(next!==current){go(next);cooldown=now+830}
+  const now=performance.now(), pause=now-prevWheel;
+  prevWheel=now;
+  if(now<lock || (pause<100 && now-lock<330 && Math.abs(e.deltaY)<15))return;
+  if(pause>130||Math.sign(delta)!==Math.sign(e.deltaY))delta=0;
+  delta+=e.deltaY*(e.deltaMode?35:1);
+  if(Math.abs(delta)>=28){
+    const dest=clamp(current+Math.sign(delta));
+    delta=0;
+    if(dest!==current){go(dest);lock=now+810}
   }
 },{passive:false});
-window.addEventListener('keydown',e => {
-  if(dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
-  if(e.key==='Escape') return hideMenu(true);
-  if(!menu.hidden) return;
-  if(e.key===' ' && e.target.closest('a,button')) return;
-  const target = {ArrowDown:current+1,ArrowRight:current+1,PageDown:current+1,' ':current+(e.shiftKey?-1:1),
-    ArrowUp:current-1,ArrowLeft:current-1,PageUp:current-1,Home:0,End:last}[e.key];
-  if(target === undefined) return;
-  const copy = $('.active .copy');
-  if(!['Home','End','ArrowRight','ArrowLeft'].includes(e.key) && canScroll(copy,target-current)){
-    e.preventDefault();copy.scrollBy(0,(target-current)*copy.clientHeight*.65);return;
-  }
-  e.preventDefault();
-  if(!e.repeat) go(target);
+window.addEventListener('keydown',e=>{
+  if(dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='Escape')return hideMenu(true);
+  if(!menu.hidden||e.key===' '&&e.target.closest('a,button'))return;
+  const index=target??current;
+  const dest={ArrowDown:index+1,ArrowRight:index+1,PageDown:index+1,' ':index+(e.shiftKey?-1:1),
+    ArrowUp:index-1,ArrowLeft:index-1,PageUp:index-1,Home:0,End:last}[e.key];
+  if(dest===undefined)return;
+  if(['ArrowDown','ArrowUp','PageUp','PageDown',' '].includes(e.key)&&pages[current].offsetHeight>innerHeight+4){cancel();return}
+  e.preventDefault();if(!e.repeat)go(dest);
 });
-root.classList.add('ready');
-$('footer').hidden=false;
-translate();
-resize();
+translate();measure();go(current,true);
+document.fonts.ready.then(resize);
