@@ -1,157 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yiming Tang's Website</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/jpeg" href="asset/icon.JPG">
-  <style>
-    .motto {
-      text-align: center;
-      font-size: 1rem;
-      font-style: italic;
-      margin-top: 40px;
-      font-family: 'Playfair Display', serif; /* Custom font for motto */
-      color: #555; /* Optional subtle color */
-    }
-  body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background-color: #f4f4f9;
-    margin: 0;
-    padding: 0;
-  }
-
-  .container {
-    max-width: 800px; /* Makes the text area wider */
-    margin: 0 auto; /* Centers the content */
-    padding: 20px;
-    text-align: left; /* Aligns text to the left for better readability */
-  }
-
-  .profile-pic {
-    width: 200px; /* Adjust the picture width */
-    height: 200px; /* Adjust the picture height */
-    object-fit: cover; /* Ensures the image fits within the box without distortion */
-    border-radius: 50%; /* Creates a circular image */
-    border: 3px solid #555; /* Optional border for styling */
-    margin: 20px auto; /* Centers the image with spacing */
-    display: block;
-  }
-  .red-text {
-      color: red !important; /* Ensures the text is red and not overridden by other styles */
-      text-align: center;
-      font-size: 1.4rem;
-      font-weight: bold;
-      margin: 20px 0;
-    }
-  h1 {
-    font-size: 2.5rem;
-    color: #333;
-    text-align: center; /* Centers the header */
-  }
-
-  p {
-    font-size: 1.2rem;
-    color: #666;
-    line-height: 1.6; /* Improves readability with better line spacing */
-  }
-
-  a {
-    color: #007bff;
-    text-decoration: none; /* Removes underline */
-  }
-
-  a:hover {
-    text-decoration: underline; /* Adds underline on hover for better interactivity */
-  }
-</style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071c28">
+<title>唐一茗 Yiming Tang · AgentVoya</title>
+<meta name="description" content="唐一茗，AgentVoya 创始人、百度 AI 算法工程师。Yiming Tang, founder of AgentVoya and AI engineer at Baidu. Research, work and products.">
+<meta property="og:title" content="Yiming Tang · 唐一茗">
+<meta property="og:description" content="AgentVoya · Baidu · USC · UC Irvine">
+<meta property="og:image" content="https://tangyiming205069.github.io/tangyiming/asset/voyage.webp">
+<link rel="icon" href="asset/yt.svg">
+<link rel="preload" href="asset/voyage.webp" as="image">
+<link rel="stylesheet" href="timeline.css">
+<script>
+const language = new URLSearchParams(location.search).get('lang');
+if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) document.documentElement.lang = 'en';
+</script>
+<script src="timeline.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <img src="asset/profile.JPG" alt="Yiming Tang" class="profile-pic">
-    <h1>Yiming Tang (唐一茗)</h1>
-    <div style="display: flex; justify-content: center; gap: 12px; align-items: center; margin: 12px 0;">
-      <a href="https://scholar.google.com/citations?user=xjnBJ4UAAAAJ&hl=en" target="_blank" title="Google Scholar">
-        <img src="https://img.icons8.com/color/24/google-scholar.png" alt="Google Scholar"/>
-      </a>
-      <a href="https://github.com/Tangyiming205069?tab=repositories" target="_blank" title="GitHub">
-        <img src="https://img.icons8.com/color/24/github--v1.png" alt="GitHub"/>
-      </a>
-      <a href="https://www.linkedin.com/in/yiming-tang-87107224b" target="_blank" title="LinkedIn">
-        <img src="https://img.icons8.com/color/24/linkedin.png" alt="LinkedIn"/>
-      </a>
-      <a href="asset/Yiming_Tang_CV.pdf" target="_blank" title="CV">
-        <img src="https://img.icons8.com/color/24/document--v1.png" alt="CV"/>
-      </a>
-    </div>
-
-
-
-    <p>
-      Welcome to my page! I hold a Master’s degree in Computer Science from the 
-      <strong>University of Southern California</strong>. 
-      I earned my Bachelor of Science in Computer Science and Business Information Management at the 
-      <strong>University of California, Irvine</strong>. I also work in the 
-      <a href="https://glamor-usc.github.io/people.html" target="_blank">GLAMOR Lab</a> at USC under the guidance of 
-      <a href="https://jessethomason.com/" target="_blank">Jesse Thomason</a>, focusing on multimodal social signal prediction.
-      Currently, I am fortunate to collaborate with 
-      <a href="https://viterbi-web.usc.edu/~yzhao010/" target="_blank">Yue Zhao</a> 
-      in the <a href="https://viterbi-web.usc.edu/~yzhao010/lab.html" target="_blank">FORTIS Lab</a> at USC, 
-      researching controllable search engine optimization using large language models.
-    </p>
-    <h2>Research Interests</h2>
-    <p>
-      I am passionate about exploring how AI can enhance user experiences, particularly in areas such as 
-      <strong>recommendation systems</strong>, <strong>social networks</strong>, and <strong>human-computer interaction (HCI)</strong>. 
-      I believe that good technology should serve all human beings. My current work focuses on multimodal social signal 
-      prediction and LLM application in serach engine, aiming to create AI technologies that are intuitive, accessible, 
-      and impactful for users worldwide.
-    </p>
-    <h2>Publications</h2>
-    <ul>
-      <li>
-        <b>Yiming Tang</b>, Abrar Anwar, Jesse Thomason.  
-        <i><a href="https://arxiv.org/abs/2501.13416" target="_blank">M3PT: A Transformer for Multimodal, Multi-party Social Signal Prediction with Person-aware Blockwise Attention</a></i>.  
-        <br><em>The 2nd Workshop on Nonverbal Cues for Human-Robot Cooperative Intelligence @ <b>ICRA</b>, 2025</em>.
-        <br><span style="color: red;"><b>Best Paper Award</b></span>
-      </li>
-    
-      <li>
-        <b>Yiming Tang</b>, Yi Fan, Chenxiao Yu, Tunkai Yang, Yue Zhao, Xiyang Hu.  
-        <i><a href="https://arxiv.org/abs/2504.05804" target="_blank">StealthRank: Stealthy Product Ranking Manipulation in LLM-based Recommendations</a></i>.  
-        <br><em>Submitted to Empirical Methods in Natural Language Processing (<b>EMNLP</b>), 2025</em>.
-      </li>
-    
-      <li>
-        <b>Yiming Tang</b>.  
-        <i><a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12172/1217214/Humor-detection-in-edited-news-headlines--predicting-humor-ratings/10.1117/12.2634647.short" target="_blank">Humor Detection in Edited News Headlines: Predicting Humor Ratings with Atomic Change</a></i>.  
-        <br><em>International Conference on Electronic Information Engineering and Computer Communication (<b>EIECC</b>), 2021</em>.
-      </li>
-    </ul>
-
-    <h2>Projects</h2>
-    <ul>
-      <li>
-        <strong>Modality-agnostic Fusion for Emotion Recognition</strong> <br> <a href="asset/Modality-agnostic.pdf" target="_blank">[Technical Report]</a><br>
-        Designed a parameter-efficient shared encoder for emotion recognition that processes features individually for multi-tasking (classification and reconstruction), 
-        achieving comparable performance with fewer parameters
-      </li>
-      <li>
-        <strong>Prompting with Attention</strong> <br> <a href="asset/prompting.pdf" target="_blank">[Technical Report]</a><br>
-        Improved zero-shot RoBERTa classification performance by using p-tuning to derive a base continuous prompt, then
-        ensembling over the logits of prompt variations with an attention layer. Uses less parameters compared to fine-tuning.
-      </li>
-      <li>
-        <strong>AI Text Detection</strong> <br> <a href="asset/AI-detection.pdf" target="_blank">[Technical Report]</a><br>
-        Utilized GPT-2 to generate fake text paired with human-written text, modified the objective function with a triplet loss, and employed RoBERTa to achieve over 
-        90% accuracy in distinguishing between human-written and AI-generated text on story topics.
-      </li>
-    </ul>
-
-    
-  </div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path d="M12 .9a11.25 11.25 0 0 0-3.56 21.93c.57.1.76-.25.76-.55v-2.1c-3.13.69-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.23 3.27.94.1-.73.4-1.23.72-1.51-2.5-.28-5.13-1.25-5.13-5.55 0-1.23.44-2.24 1.16-3.03-.12-.29-.51-1.44.11-2.99 0 0 .95-.3 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.46 3.09-1.16 3.09-1.16.62 1.55.23 2.7.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.31-2.63 5.26-5.14 5.54.41.35.77 1.03.77 2.09v3.1c0 .3.2.66.77.55A11.25 11.25 0 0 0 12 .9Z"/></symbol>
+<symbol id="scholar" viewBox="0 0 24 24"><path d="M12 1 0 10.5l5.1 4.1a7 7 0 0 1 13.8 0l5.1-4.1z"/><circle cx="12" cy="16" r="6"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1.5h18a1.5 1.5 0 0 1 1.5 1.5v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm1.7 8.1v9.8h3.1V9.6zm1.55-5A1.78 1.78 0 1 0 6.25 8.16 1.78 1.78 0 0 0 6.25 4.6ZM10 9.6v9.8h3.1v-4.85c0-1.45.27-2.52 1.82-2.52 1.51 0 1.57 1.29 1.57 2.62v4.75h3.1v-5.38c0-2.67-.58-4.7-3.64-4.7-1.46 0-2.47.82-2.9 1.6h-.04V9.6Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header>
+<a class="logo" href="#intro" aria-label="Yiming Tang"><img src="asset/yt.svg" alt="YT" width="61" height="46"></a>
+<nav id="links">
+<a href="#intro"><span lang="zh">首页</span><span lang="en">Home</span></a>
+<button data-menu="life"><span lang="zh">经历</span><span lang="en">Journey</span></button>
+<button data-menu="papers"><span lang="zh">论文</span><span lang="en">Papers</span></button>
+<button data-menu="work"><span lang="zh">作品</span><span lang="en">Projects</span></button>
+<a href="#agentvoya">AgentVoya</a>
+</nav>
+<div class="tools">
+<button id="language" aria-label="Switch language / 切换语言"><b>中</b><i>/</i><b>EN</b></button>
+<button class="contact"><svg><use href="#mail"/></svg><span lang="zh">联系我</span><span lang="en">Contact</span></button>
+<button id="toggle" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div>
+<div id="menu" hidden></div>
+</header>
+<main>
+<section id="intro" data-art="voyage" data-date="序章|Intro" data-name="唐一茗|Yiming Tang" class="active">
+<div class="copy">
+<div class="eyebrow">唐一茗</div>
+<h1>Yiming <em>Tang</em></h1>
+<p lang="zh">百度 AI 算法工程师 · <a href="#agentvoya">AgentVoya</a> 创始人</p>
+<p lang="en">AI engineer at Baidu. Founder of <a href="#agentvoya">AgentVoya</a>.</p>
+<p lang="zh">我帮站长识别 AI 访客，决定向它们开放哪些内容、如何获得收入。</p>
+<p lang="en">I help site owners identify AI visitors, choose what to share and earn from that traffic.</p>
+<div class="social">
+<a href="https://github.com/Tangyiming205069" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
+<a href="https://scholar.google.com/citations?user=xjnBJ4UAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#scholar"/></svg></a>
+<a href="https://www.linkedin.com/in/yiming-tang-87107224b" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+<a href="mailto:tangyiming510@outlook.com" aria-label="tangyiming510@outlook.com" title="tangyiming510@outlook.com"><svg><use href="#mail"/></svg></a>
+</div>
+</div></section>
+<section id="irvine" data-art="coast" data-group="life" data-date="2017" data-name="加州大学欧文分校|UC Irvine">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">本科</span><span lang="en">Education</span>　/　2017.09 – 2021.12</div>
+<h2 lang="zh">加州大学欧文分校</h2><h2 lang="en">UC <em>Irvine</em></h2>
+<h3 lang="zh">计算机科学与商业信息管理 · 理学学士</h3><h3 lang="en">B.S. in Computer Science and Business Information Management</h3>
+<p lang="zh">我在这里同时学了计算机和商业。2020 年，我跟随哈佛大学的 Pavlos Protopapas 教授研究序列模型，从头搭建机器翻译和情感分析模型。</p>
+<p lang="en">At the University of California, Irvine, I studied computing alongside business. In 2020, I worked with Harvard’s Pavlos Protopapas on sequence models, building machine translation and sentiment analysis systems from scratch.</p>
+<p lang="zh">2021 年暑期，我在重庆南华中天做全栈开发实习，为市场监管部门开发数据管理工具。</p>
+<p lang="en">The following summer, I interned as a full-stack developer at Nanhua Zhongtian in Chongqing, building data tools for market regulators.</p>
+</div></section>
+<section id="usc" data-art="campus" data-group="life" data-date="2022" data-name="南加州大学|USC">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">硕士</span><span lang="en">Education</span>　/　2022.08 – 2024.05</div>
+<h2 lang="zh">南加州大学</h2><h2 lang="en">Southern <em>California</em></h2>
+<h3 lang="zh">计算机科学 · 理学硕士</h3><h3 lang="en">M.S. in Computer Science, University of Southern California</h3>
+<p lang="zh">在南加大的 GLAMOR 实验室，我和 Jesse Thomason 教授研究一个具体的问题。几个人围坐吃饭时，机器人怎样判断什么时候适合递出下一口食物？</p>
+<p lang="en">In USC’s GLAMOR Lab, I worked with Jesse Thomason on a question about assisted feeding. When people eat together, how can a robot tell when someone is ready for the next bite?</p>
+<p lang="zh">我也研究了如何结合声音、画面和文字来识别情绪。毕业后，我与加州大学戴维斯分校的研究团队合作分析短视频，也在南加大研究大模型搜索排序。</p>
+<p lang="en">I also explored how speech, images and text work together in emotion recognition. After graduation, I studied short-form video with researchers at UC Davis and language model ranking at USC.</p>
+</div></section>
+<section id="m3pt" data-art="research" data-group="papers" data-date="2025.05" data-name="M3PT">
+<div class="copy paper">
+<div class="eyebrow"><span>ICRA 2025 Workshop</span> <span aria-hidden="true"> · </span><span lang="zh">最佳论文奖</span><span lang="en">Best Paper Award</span></div>
+<h2>M3PT</h2>
+<h3>A Transformer for Multimodal, Multi-Party Social Signal Prediction with Person-aware Blockwise Attention</h3>
+<p lang="zh">我们让一个模型同时观察餐桌上每个人的姿态、动作和对话，从而更准确地预测谁会开口说话、谁会吃下一口。</p>
+<p lang="en">We combined posture, movement and conversation in a single model to better predict speaking and bite timing during shared meals.</p>
+<div class="credits"><strong>Yiming Tang</strong>, Abrar Anwar, Jesse Thomason<br>The 2nd Workshop on Nonverbal Cues for Human-Robot Cooperative Intelligence @ ICRA 2025</div>
+<a class="visit" href="https://arxiv.org/abs/2501.13416"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
+</div></section>
+<section id="baidu" data-art="city" data-group="life" data-date="2025.08" data-name="百度|Baidu">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">工作　/　2025.08 – 至今</span><span lang="en">Work　/　Aug 2025 – Present</span></div>
+<h2 lang="zh">百度</h2><h2 lang="en">Baidu</h2>
+<h3 lang="zh">AI 算法工程师 · 百度百看</h3><h3 lang="en">AI Engineer · Baidu Baikan</h3>
+<p lang="zh">在百度百看，我负责把算法从实验带到线上。我搭建训练数据流程，做清洗、标注和质量验证，也负责训练模型、评估效果和优化推理效率。</p>
+<p lang="en">I take models from experiments to production at Baidu Baikan. I build pipelines to clean, label and validate training data, then train the models, evaluate their performance and make inference more efficient.</p>
+</div></section>
+<section id="nihil" data-art="sky" data-group="work" data-date="2026.02" data-name="Nihil">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">独立产品</span><span lang="en">Independent project</span>　/　2026.02</div>
+<h2>Nihil</h2>
+<h3 lang="zh">把生活里第一次做的事，变成可以收藏的成就。</h3><h3 lang="en">A collection of real-life firsts.</h3>
+<p lang="zh">发一张照片，AI 识别其中的经历，解锁一枚成就。第一版「万象」进入魔搭黑客松复赛，聚集了 28 位种子用户。</p>
+<p lang="en">Share a photo and AI recognizes the experience to unlock an achievement. The first version, Omniverse, reached the ModelScope Hackathon semifinals and brought together 28 early users.</p>
+<p lang="zh">根据他们的反馈，我重做了视觉和收集系统，为 991 枚成就分别设计了名字、故事和图标。</p>
+<p lang="en">Their feedback shaped the redesign. I created a name, story and icon for each of 991 achievements.</p>
+<a class="visit" href="https://modelscope.cn/learn/5870"><span lang="zh">查看万象初版</span><span lang="en">Explore Omniverse</span></a>
+</div></section>
+<section id="cost" data-art="lab" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">开发工具</span><span lang="en">Developer tool</span>　/　2026.04</div>
+<h2>AI Cost <em>Estimator</em></h2>
+<h3 lang="zh">用 AI 写一个应用，到底要花多少钱？</h3><h3 lang="en">What will it cost to build an app with AI?</h3>
+<p lang="zh">我用 AI 编程工具做了一个计算器。开发者输入项目规模、功能复杂度和质量要求，就能比较不同工具和模型的预估费用。它覆盖 27 家供应商的 135 多个模型。</p>
+<p lang="en">I used AI coding tools to build a calculator for their own costs. Developers can compare estimates across 135+ models from 27 providers based on the size, complexity and quality requirements of a project.</p>
+<a class="visit" href="https://ai-cost-estimator.com/">ai-cost-estimator.com</a>
+</div></section>
+<section id="rate" data-art="reviews" data-group="work" data-date="2026.06" data-name="Rate My AI">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">评测社区</span><span lang="en">Community</span>　/　2026.06</div>
+<h2>Rate <em>My</em> AI</h2>
+<h3 lang="zh">跑分之外，谁用过它，帮了什么忙？</h3><h3 lang="en">What did the tool actually help you do?</h3>
+<p lang="zh">我做了一个 AI 工具点评社区，让人们分享它在具体任务里节省了多少时间、哪里容易出错，以及自己是否愿意推荐。</p>
+<p lang="en">I built a review community where people share how much time an AI tool saved on a specific task, where it went wrong and whether they would recommend it.</p>
+<p lang="zh">我还设计了社区吉祥物 Remy，给它画了 16 种表情。</p><p lang="en">I also designed Remy, the community mascot, with 16 expressions.</p>
+<a class="visit" href="https://rate-my-ai.com/">rate-my-ai.com</a>
+</div></section>
+<section id="stealthrank" data-art="ranking" data-group="papers" data-date="2026.07" data-name="StealthRank">
+<div class="copy paper">
+<div class="eyebrow">ICML 2026 Workshop</div>
+<h2>Stealth<em>Rank</em></h2>
+<h3>LLM Ranking Manipulation via Stealthy Prompt Optimization</h3>
+<p lang="zh">当大模型替人挑选商品时，商家能否只靠改写商品描述，就让自己的商品排到前面？我们在多个模型上验证了这种风险。</p>
+<p lang="en">When a language model recommends products, can a seller move up the list just by changing the description? We showed how this can happen across multiple models.</p>
+<div class="credits"><strong>Yiming Tang</strong>, Yi Fan, Chenxiao Yu, Tiankai Yang, Yue Zhao, Xiyang Hu<br>Trustworthy AI for Good (AI4GOOD) Workshop @ ICML 2026</div>
+<a class="visit" href="https://arxiv.org/abs/2504.05804"><span lang="zh">阅读论文</span><span lang="en">Read paper</span> · arXiv</a>
+</div></section>
+<section id="agentvoya" data-art="beacon" data-group="work" data-date="现在|Now" data-name="AgentVoya">
+<div class="copy">
+<div class="eyebrow"><span lang="zh">现在　/　创始人兼首席执行官</span><span lang="en">Now　/　Founder &amp; CEO</span></div>
+<h2>Agent<em>Voya</em></h2>
+<h3 lang="zh">当 AI 替人上网，网站该如何回应？</h3><h3 lang="en">When AI browses for us, how should a website respond?</h3>
+<p lang="zh">研究搜索排序时，我关心模型如何读网页。等我自己成了站长，我更想知道，哪些 AI 来过我的网站？它们读了什么？</p>
+<p lang="en">In my ranking research, I studied how models read web pages. Running my own sites raised a different question. Which agents visited, and what did they take away?</p>
+<p lang="zh">AgentVoya 帮站长识别 AI 流量。访问同一个网址，读者看到原网页，AI 助手可以拿到结构化内容。站长决定开放哪些内容，也可以在给 AI 的回复里加入赞助信息。</p>
+<p lang="en">We’re building AgentVoya to identify AI traffic. At the same URL, readers see the original page and agents can receive structured content. Site owners choose what to share and can include sponsored messages in agent responses.</p>
+<div class="actions"><a class="visit" href="https://agentvoya.com/">agentvoya.com</a><button class="contact"><span lang="zh">联系我</span><span lang="en">Get in touch</span></button></div>
+</div></section>
+</main>
+<footer hidden>
+<button id="advance"><span class="ring"><svg><use href="#down"/></svg></span><span id="hint"></span></button>
+<div id="rail"><div class="track"><div></div></div></div>
+<div class="count"><span id="number">01</span><i>/</i>10</div>
+</footer>
+<dialog aria-labelledby="who">
+<button class="close">×</button>
+<img src="asset/profile.JPG" width="94" height="94" alt="Yiming Tang" loading="lazy">
+<h2 id="who"><span lang="zh">唐一茗</span><span lang="en">Yiming Tang</span></h2>
+<p lang="zh">想聊聊 AgentVoya、研究或合作？欢迎给我写信。</p><p lang="en">For questions about AgentVoya, research or collaboration, drop me a line.</p>
+<a class="visit" href="mailto:tangyiming510@outlook.com">tangyiming510@outlook.com</a>
+</dialog>
 </body>
 </html>
