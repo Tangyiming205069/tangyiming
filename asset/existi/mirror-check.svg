@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Mirror Check master icon</title>
+  <desc id="desc">A precision-cut reciprocal frame in mint and lilac acetate sits on a poppy lacquer field. Offset frame halves return across a dark mirror hinge; an open arch signals human presence and a compact recording notch signals the visible device.</desc>
+  <defs>
+    <mask id="left-aperture">
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>
+      <path d="M130 346v-66c0-52 27-86 67-86s67 34 67 86v66h-42v-64c0-28-9-46-25-46s-25 18-25 46v64z" fill="#000000"/>
+    </mask>
+    <mask id="right-notch">
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>
+      <rect x="329" y="126" width="61" height="98" rx="8" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Full-bleed lacquer field, intentionally not a badge chassis. -->
+  <rect width="512" height="512" fill="#FF5B4D"/>
+  <path d="M512 0v512H346L170 0z" fill="#E94A52"/>
+  <path d="M0 390L512 214v298H0z" fill="#F97658" opacity="0.62"/>
+
+  <!-- Hard registration shadows make the cut pieces feel placed, not rendered as gloss. -->
+  <path d="M245 414H77V118h168" fill="none" stroke="#17141D" stroke-width="56" stroke-linejoin="miter" stroke-linecap="square" opacity="0.92"/>
+  <path d="M282 91h166v296H282" fill="none" stroke="#17141D" stroke-width="56" stroke-linejoin="miter" stroke-linecap="square" opacity="0.92"/>
+
+  <!-- Translucent acetate fields are punched with the semantic openings. -->
+  <path d="M101 126h154v270H101z" fill="#C8FFE1" opacity="0.42" mask="url(#left-aperture)"/>
+  <path d="M257 92h162v270H257z" fill="#DED2FF" opacity="0.43" mask="url(#right-notch)"/>
+
+  <!-- Reciprocal frame halves: same rule, reversed and deliberately offset. -->
+  <path d="M233 394H89V130h144" fill="none" stroke="#C8FFE1" stroke-width="48" stroke-linejoin="miter" stroke-linecap="square"/>
+  <path d="M279 94h144v264H279" fill="none" stroke="#DED2FF" stroke-width="48" stroke-linejoin="miter" stroke-linecap="square"/>
+  <path d="M233 394H89V130h144" fill="none" stroke="#17141D" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square"/>
+  <path d="M279 94h144v264H279" fill="none" stroke="#17141D" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square"/>
+
+  <!-- Open presence aperture: a relation cue, not a depicted or judged body. -->
+  <path d="M130 346v-66c0-52 27-86 67-86s67 34 67 86v66h-42v-64c0-28-9-46-25-46s-25 18-25 46v64z" fill="#17141D"/>
+  <path d="M143 337v-56c0-43 21-72 54-72s54 29 54 72v56h-14v-55c0-35-15-58-40-58s-40 23-40 58v55z" fill="#C8FFE1"/>
+
+  <!-- Recording notch is embedded in the returned half, never floating as decoration. -->
+  <rect x="329" y="126" width="61" height="98" rx="8" fill="#17141D"/>
+  <rect x="339" y="138" width="41" height="74" rx="3" fill="#DED2FF"/>
+  <circle cx="359.5" cy="151" r="6.5" fill="#17141D"/>
+
+  <!-- Mirror hinge and registration cuts. -->
+  <rect x="246" y="64" width="22" height="384" fill="#17141D"/>
+  <rect x="252" y="64" width="5" height="384" fill="#FFF6F0"/>
+  <rect x="258" y="64" width="4" height="384" fill="#8B77FF"/>
+  <path d="M230 155h54M230 321h54" stroke="#FFF6F0" stroke-width="10"/>
+  <path d="M72 102h74M366 410h74" stroke="#17141D" stroke-width="9"/>
+  <path d="M104 88v28M406 396v28" stroke="#FFF6F0" stroke-width="7"/>
+</svg>

@@ -243,7 +243,7 @@ function settleTouch(){
   clearTimeout(snapTimer);
   if(!touching&&!animation&&narrow.matches&&!reduced.matches){
     snapTimer=setTimeout(()=>{
-      if(touching||animation||!menu.hidden||dialog.open)return;
+      if(touching||animation||!menu.hidden||document.querySelector("dialog[open]"))return;
       const page=pages[current];
       const gap=Math.abs(scrollY-page.offsetTop);
       if(gap>3&&gap<innerHeight*.34&&page.offsetHeight<=innerHeight+3)go(current);
@@ -255,7 +255,7 @@ window.addEventListener('touchend',()=>{touching=false;settleTouch()},{passive:t
 window.addEventListener('touchcancel',()=>{touching=false},{passive:true});
 let prevWheel=0,delta=0,lock=0;
 window.addEventListener('wheel',e=>{
-  if(dialog.open||!menu.hidden||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(document.querySelector("dialog[open]")||!menu.hidden||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   if(narrow.matches||reduced.matches||pages[current].offsetHeight>innerHeight+5){
     cancel();return;
   }
@@ -272,7 +272,7 @@ window.addEventListener('wheel',e=>{
   }
 },{passive:false});
 window.addEventListener('keydown',e=>{
-  if(dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(document.querySelector("dialog[open]")||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')return hideMenu(true);
   if(!menu.hidden||e.key===' '&&e.target.closest('a,button'))return;
   const index=target??current;
@@ -284,3 +284,68 @@ window.addEventListener('keydown',e=>{
 });
 translate();measure();go(current,true);
 document.fonts.ready.then(resize);
+
+// The Existi selection is entirely static. Opening a Charm never contacts the app.
+const showcase = $('#charm-detail');
+const charms = all('.charms button');
+let selectedCharm = 0;
+function translateWall() {
+  for (const charm of charms) {
+    const label = text(charm.dataset.label);
+    charm.ariaLabel = label;
+    charm.title = label;
+    charm.querySelector('img').alt = label;
+  }
+  $('#charm-prev').ariaLabel = text('上一枚成就|Previous Charm');
+  $('#charm-next').ariaLabel = text('下一枚成就|Next Charm');
+  showcase.querySelector('.close').ariaLabel = text('关闭|Close');
+}
+function showCharm(index) {
+  selectedCharm = (index + charms.length) % charms.length;
+  const button = charms[selectedCharm];
+  const {label, note, rule, tone} = button.dataset;
+  const image = $('#charm-stage img');
+  image.src = button.querySelector('img').getAttribute('src');
+  showcase.style.setProperty('--charm-color', tone);
+  $('#charm-name').textContent = text(label);
+  $('#charm-note').textContent = text(note);
+  $('#charm-rule').textContent = text(rule);
+  $('#charm-position').textContent = (selectedCharm+1) + ' / ' + charms.length;
+  if (!showcase.open) {
+    cancel();
+    showcase.showModal();
+  }
+  if (!reduced.matches) image.animate(
+    [{opacity:.3, transform:'scale(.92) rotate(-3deg)'},{opacity:1,transform:'none'}],
+    {duration:300, easing:'cubic-bezier(.2,.7,.3,1)'});
+}
+translateWall();
+$('#language').addEventListener('click',translateWall);
+charms.forEach((button,index)=>button.onclick=()=>showCharm(index));
+$('#charm-prev').onclick=()=>showCharm(selectedCharm-1);
+$('#charm-next').onclick=()=>showCharm(selectedCharm+1);
+showcase.querySelector('.close').onclick=()=>showcase.close();
+showcase.addEventListener('click',e=>{
+  if(e.target!==showcase)return;
+  const r=showcase.getBoundingClientRect();
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)showcase.close();
+});
+showcase.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    showCharm(selectedCharm+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+let swipeOrigin;
+const stage = $('#charm-stage');
+stage.addEventListener('touchstart',e=>{
+  swipeOrigin=e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(!swipeOrigin)return;
+  const dx=e.changedTouches[0].clientX-swipeOrigin.clientX;
+  const dy=e.changedTouches[0].clientY-swipeOrigin.clientY;
+  swipeOrigin=null;
+  if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.5)showCharm(selectedCharm+(dx<0?1:-1));
+},{passive:true});

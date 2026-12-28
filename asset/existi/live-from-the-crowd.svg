@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Live from the Crowd achievement master v2</title>
+  <desc id="desc">A two-pass gig-poster screenprint where one asymmetric crowd-wave ridge carries toward an open, physical live stage.</desc>
+  <defs>
+    <pattern id="halftone" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#FFCF35"/>
+      <circle cx="13" cy="13" r="1.25" fill="#FFCF35"/>
+    </pattern>
+    <pattern id="inkgrain" width="23" height="23" patternUnits="userSpaceOnUse">
+      <path d="M2 4h5v2H2zm13 7h6v2h-6zM6 18h3v2H6z" fill="#FF4A1F" opacity=".14"/>
+    </pattern>
+    <clipPath id="fieldClip">
+      <rect x="18" y="18" width="476" height="476" rx="18"/>
+    </clipPath>
+    <g id="stageKey">
+      <path d="M139 82h234l37 42H102z"/>
+      <path d="M121 120h28v181h-28zm242 0h28v181h-28z"/>
+      <path d="M140 136h232v23H140z"/>
+      <path d="m137 270 238-1 34 31H103z"/>
+      <path d="M119 299h274v27H119z"/>
+      <rect x="167" y="151" width="14" height="102"/>
+      <rect x="331" y="151" width="14" height="102"/>
+    </g>
+    <g id="crowdKey">
+      <path d="M-25 438c12-36 34-57 69-62h7v-23c-8-7-12-16-12-28 0-20 10-33 23-33s23 13 23 33c0 12-4 21-12 28v23h7c34 5 55 26 68 62z"/>
+      <path d="M70 438c12-48 35-75 70-80h7v-25c-9-8-14-19-14-32 0-23 11-38 24-38s24 15 24 38c0 13-5 24-14 32v25h7c35 5 58 32 70 80z"/>
+      <path d="M165 438c12-34 34-55 69-60h7v-22c-8-7-12-17-12-29 0-21 10-35 23-35s23 14 23 35c0 12-4 22-12 29v22h7c35 5 57 26 69 60z"/>
+      <path d="M263 438c12-55 37-86 74-92h7v-27c-10-9-15-21-15-36 0-26 11-43 23-43s23 17 23 43c0 15-5 27-15 36v27h7c37 6 62 37 74 92z"/>
+      <path d="M385 438c11-40 33-63 67-68h7v-24c-8-7-12-18-12-30 0-22 10-36 23-36s23 14 23 36c0 12-4 23-12 30v24h7c34 5 56 28 67 68z"/>
+      <path d="M-22 421h556v91H-22z"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" rx="28" fill="#FF4A1F"/>
+  <g clip-path="url(#fieldClip)">
+    <path d="M256 84 62 335h388z" fill="#FF7B20"/>
+    <path d="M256 104 106 326h300z" fill="url(#halftone)" opacity=".86"/>
+    <g fill="#FF2D79" transform="translate(-9 7)">
+      <use href="#stageKey"/>
+      <use href="#crowdKey"/>
+    </g>
+    <g fill="#1F1024">
+      <use href="#stageKey"/>
+    </g>
+    <g fill="#FFCF35">
+      <path d="m191 158 28 1-42 110h-23z"/>
+      <path d="m293 158 28 1 38 110h-23z"/>
+      <path d="M143 270h232l-18 14H155z"/>
+      <path d="M152 300h208v8H152z"/>
+    </g>
+    <g fill="#1F1024">
+      <path d="M170 160h12v91h-12zm160 0h12v91h-12z"/>
+      <path d="m176 166 12 9-12 13 12 13-12 14 12 13-12 15zm160 0-12 9 12 13-12 13 12 14-12 13 12 15z"/>
+      <path d="M205 144h12v18h-12zm45 0h12v18h-12zm45 0h12v18h-12z"/>
+    </g>
+    <g fill="#FFCF35">
+      <path d="m211 154 8 8-8 8-8-8zm45 0 8 8-8 8-8-8zm45 0 8 8-8 8-8-8z"/>
+    </g>
+    <g fill="#1F1024">
+      <use href="#crowdKey"/>
+      <path d="M0 399h512v113H0z" fill="url(#inkgrain)"/>
+    </g>
+    <path d="M21 466h470v10H21z" fill="#FF2D79"/>
+    <path d="M21 482h346v6H21z" fill="#FFCF35"/>
+  </g>
+</svg>

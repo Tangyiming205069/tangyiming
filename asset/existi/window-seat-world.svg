@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Window Seat World v2 master icon</title>
+  <desc id="desc">A wide gasketed transit window on charcoal stock is crossed by one horizon whose two ink plates split outside and register inside.</desc>
+  <defs>
+    <clipPath id="aperture">
+      <path d="M144 111c-19 1-32 16-34 36L88 353c-2 23 15 41 38 41h257c23 0 40-19 37-42l-24-206c-2-21-16-35-36-35z"/>
+    </clipPath>
+    <pattern id="halftone" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.5" fill="#201c20" opacity="0.48"/>
+      <circle cx="14" cy="14" r="1" fill="#201c20" opacity="0.3"/>
+    </pattern>
+    <pattern id="stock" width="47" height="41" patternUnits="userSpaceOnUse">
+      <path d="M3 8h7M29 19h4M14 34h9M40 6h3" stroke="#eadbb9" stroke-width="2" opacity="0.055"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="#111014"/>
+  <rect width="512" height="512" fill="url(#stock)"/>
+  <path d="M135 83c-30 2-51 22-55 52L53 387c-4 34 22 59 56 59h310c34 0 59-27 55-61l-31-252c-4-30-25-50-55-50z" fill="#5d3f53"/>
+  <path d="M124 72C94 74 73 94 69 124L42 376c-4 34 22 59 56 59h310c34 0 59-27 55-61l-31-252c-4-30-25-50-55-50z" fill="#eadbb9"/>
+  <path d="M144 111c-19 1-32 16-34 36L88 353c-2 23 15 41 38 41h257c23 0 40-19 37-42l-24-206c-2-21-16-35-36-35z" fill="#9c8b94"/>
+  <g clip-path="url(#aperture)">
+    <rect x="78" y="101" width="352" height="303" fill="#9c8b94"/>
+    <rect x="78" y="101" width="352" height="303" fill="url(#halftone)"/>
+    <path d="M82 326c38 4 65 25 101 22 42-3 66-22 95-19 37 4 67 32 103 29 18-1 31-6 43-11v58H82z" fill="#243238" opacity="0.52"/>
+  </g>
+  <path d="M144 111c-19 1-32 16-34 36L88 353c-2 23 15 41 38 41h257c23 0 40-19 37-42l-24-206c-2-21-16-35-36-35z" fill="none" stroke="#111014" stroke-width="10"/>
+  <path d="M0 267c43-2 62-42 97-36 29 5 45 42 73 62" fill="none" stroke="#111014" stroke-width="25" stroke-linecap="round"/>
+  <path d="M0 267c43-2 62-42 97-36 29 5 45 42 73 62" fill="none" stroke="#d7aa34" stroke-width="13" stroke-linecap="round"/>
+  <path d="M0 305c43-2 62-42 97-36 29 5 45 27 73 24" fill="none" stroke="#111014" stroke-width="20" stroke-linecap="round"/>
+  <path d="M0 305c43-2 62-42 97-36 29 5 45 27 73 24" fill="none" stroke="#c5573f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M170 293c42 14 60-29 85-63 24-33 55-22 76 5 19 24 30 46 51 37" fill="none" stroke="#111014" stroke-width="29" stroke-linecap="round"/>
+  <path d="M170 293c42 14 60-29 85-63 24-33 55-22 76 5 19 24 30 46 51 37" fill="none" stroke="#d7aa34" stroke-width="18" stroke-linecap="round"/>
+  <path d="M170 293c42 14 60-29 85-63 24-33 55-22 76 5 19 24 30 46 51 37" fill="none" stroke="#c5573f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M382 272c27 8 48 6 70-24 22-28 42-32 60-24" fill="none" stroke="#111014" stroke-width="25" stroke-linecap="round"/>
+  <path d="M382 272c27 8 48 6 70-24 22-28 42-32 60-24" fill="none" stroke="#d7aa34" stroke-width="13" stroke-linecap="round"/>
+  <path d="M382 272c27-13 48-30 70-58 22-27 42-26 60-18" fill="none" stroke="#111014" stroke-width="20" stroke-linecap="round"/>
+  <path d="M382 272c27-13 48-30 70-58 22-27 42-26 60-18" fill="none" stroke="#c5573f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M76 146l-21 197M430 143l24 195" stroke="#fff5dc" stroke-width="5" opacity="0.34"/>
+  <path d="M66 188l11-5M55 332l12-5M438 176l10 4M451 327l10 4" stroke="#111014" stroke-width="5" opacity="0.62"/>
+</svg>

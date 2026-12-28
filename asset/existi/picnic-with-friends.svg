@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Picnic, Together master Icon</title>
+  <desc id="desc">Four directional cut-textile panels join around one shared opening on a saturated ripstop field.</desc>
+  <defs>
+    <pattern id="field-ripstop" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#38275F"/>
+      <path d="M0 0H18M0 0V18" fill="none" stroke="#735FA3" stroke-width="1" opacity="0.32"/>
+      <path d="M9 0V18M0 9H18" fill="none" stroke="#24183F" stroke-width="0.7" opacity="0.2"/>
+    </pattern>
+    <pattern id="weave-gold" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#F2C94C"/>
+      <path d="M0 3H12M0 9H12" stroke="#FFF0A6" stroke-width="1.1" opacity="0.58"/>
+      <path d="M3 0V12M9 0V12" stroke="#A96C31" stroke-width="0.75" opacity="0.36"/>
+    </pattern>
+    <pattern id="weave-coral" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#F06A52"/>
+      <path d="M0 2H12M0 8H12" stroke="#FFB099" stroke-width="1" opacity="0.5"/>
+      <path d="M5 0V12M11 0V12" stroke="#9B3848" stroke-width="0.8" opacity="0.38"/>
+    </pattern>
+    <pattern id="weave-leaf" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#66B984"/>
+      <path d="M0 4H12M0 10H12" stroke="#BCE2A4" stroke-width="1" opacity="0.52"/>
+      <path d="M2 0V12M8 0V12" stroke="#236D61" stroke-width="0.8" opacity="0.38"/>
+    </pattern>
+    <pattern id="weave-sky" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#54A8D4"/>
+      <path d="M0 1H12M0 7H12" stroke="#B8E9F1" stroke-width="1" opacity="0.55"/>
+      <path d="M4 0V12M10 0V12" stroke="#28609A" stroke-width="0.8" opacity="0.38"/>
+    </pattern>
+    <mask id="master-cut">
+      <rect width="512" height="512" fill="white"/>
+      <path d="M218 237Q253 203 300 226Q321 249 302 284Q264 308 224 283Q207 262 218 237Z" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#field-ripstop)"/>
+  <g transform="translate(9 12)" fill="#181127" opacity="0.52" mask="url(#master-cut)">
+    <path d="M57 108L222 76L276 197L239 242L116 223L76 167Z"/>
+    <path d="M293 82L441 124L405 274L321 270L276 197L315 139Z"/>
+    <path d="M405 274L435 399L268 437L231 315L276 267L321 270Z"/>
+    <path d="M231 315L268 437L96 407L68 252L190 222L239 242L208 278Z"/>
+  </g>
+  <g mask="url(#master-cut)" stroke="#251B35" stroke-width="3" stroke-linejoin="round">
+    <path d="M57 108L222 76L276 197L239 242L116 223L76 167Z" fill="url(#weave-gold)"/>
+    <path d="M293 82L441 124L405 274L321 270L276 197L315 139Z" fill="url(#weave-coral)"/>
+    <path d="M405 274L435 399L268 437L231 315L276 267L321 270Z" fill="url(#weave-leaf)"/>
+    <path d="M231 315L268 437L96 407L68 252L190 222L239 242L208 278Z" fill="url(#weave-sky)"/>
+  </g>
+  <g fill="none" stroke="#FFF0C2" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" opacity="0.9">
+    <path d="M82 126L210 101L256 198"/>
+    <path d="M307 105L415 136L388 250"/>
+    <path d="M397 296L412 382L286 411"/>
+    <path d="M246 410L116 388L91 273"/>
+  </g>
+  <g fill="none" stroke="#FFF0C2" stroke-width="5" stroke-linecap="round">
+    <path d="M223 237Q254 207 294 225"/>
+    <path d="M302 233Q315 251 302 275"/>
+    <path d="M296 286Q263 304 231 285"/>
+    <path d="M219 278Q211 260 220 243"/>
+  </g>
+  <g stroke="#2A1C3C" stroke-width="5" stroke-linecap="round" opacity="0.88">
+    <path d="M92 143L113 139"/>
+    <path d="M390 151L411 157"/>
+    <path d="M384 374L389 394"/>
+    <path d="M111 352L115 373"/>
+  </g>
+</svg>

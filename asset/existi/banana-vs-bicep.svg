@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Banana vs. Bicep collectible icon, explicit flex topology</title>
+  <desc id="desc">A lateral banana crescent and a flexed arm with a stepped fist, diagonal forearm, elbow pivot, and bicep crest answer the same nonnumeric editorial bracket.</desc>
+  <defs>
+    <pattern id="peelDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.4" fill="#171018"/>
+    </pattern>
+    <pattern id="armLines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <rect width="3" height="16" fill="#171018"/>
+    </pattern>
+    <clipPath id="bananaClip">
+      <path d="M62 168c50 71 106 101 169 82-22 84-114 114-185 50-24-22-33-49-27-76l49-55-6-1Z"/>
+    </clipPath>
+    <clipPath id="armClip">
+      <path d="M286 452v-78c0-44 29-74 70-90 20-8 43-4 58 10l17-12-71-101-38-16c-30-16-31-55-11-76l13-14V57h26V45h31l17 12h26l25 25v38l-42 42 71 59c28 24 30 77 0 107-11 46-44 86-89 104-30 16-60 5-78-13v33h-25Z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#171018"/>
+  <path d="M53 173 35 153l6-28 31 25-4 24Z" fill="#F35F52" transform="translate(8 8)"/>
+  <path d="M62 168c50 71 106 101 169 82-22 84-114 114-185 50-24-22-33-49-27-76l49-55-6-1Z" fill="#F35F52" transform="translate(8 8)"/>
+  <path d="M53 173 35 153l6-28 31 25-4 24Z" fill="#F2D447"/>
+  <path d="M62 168c50 71 106 101 169 82-22 84-114 114-185 50-24-22-33-49-27-76l49-55-6-1Z" fill="#F2D447"/>
+  <path d="M65 216c42 43 96 58 142 46-37 41-103 42-152-4l10-42Z" fill="#171018"/>
+  <rect x="8" y="8" width="236" height="336" fill="url(#peelDots)" opacity=".45" clip-path="url(#bananaClip)"/>
+  <path d="M286 452v-78c0-44 29-74 70-90 20-8 43-4 58 10l17-12-71-101-38-16c-30-16-31-55-11-76l13-14V57h26V45h31l17 12h26l25 25v38l-42 42 71 59c28 24 30 77 0 107-11 46-44 86-89 104-30 16-60 5-78-13v33h-25Z" fill="#7A305C" transform="translate(-8 8)"/>
+  <path d="M286 452v-78c0-44 29-74 70-90 20-8 43-4 58 10l17-12-71-101-38-16c-30-16-31-55-11-76l13-14V57h26V45h31l17 12h26l25 25v38l-42 42 71 59c28 24 30 77 0 107-11 46-44 86-89 104-30 16-60 5-78-13v33h-25Z" fill="#F35F52"/>
+  <rect x="278" y="40" width="230" height="416" fill="url(#armLines)" opacity=".18" clip-path="url(#armClip)"/>
+  <g fill="#F4E8D2">
+    <rect x="250" y="80" width="12" height="352"/>
+    <rect x="235" y="74" width="42" height="12"/>
+    <rect x="235" y="426" width="42" height="12"/>
+    <rect x="226" y="250" width="60" height="12"/>
+  </g>
+  <g fill="#F2D447">
+    <rect x="16" y="454" width="42" height="6"/>
+    <rect x="454" y="52" width="42" height="6"/>
+  </g>
+  <g fill="#F35F52">
+    <rect x="16" y="466" width="24" height="6"/>
+    <rect x="472" y="40" width="24" height="6"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Unwrapped master icon</title>
+  <desc id="desc">Two asymmetrical folds of one saturated screenprinted wrapping-paper field peel apart to create a shared central reveal.</desc>
+  <defs>
+    <pattern id="wrap" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="128" height="128" fill="#F23872"/>
+      <path d="M-38 34L34-38M-6 134L134-6M94 166L166 94" fill="none" stroke="#29226F" stroke-width="24"/>
+      <path d="M-12 91H140" fill="none" stroke="#FF9B44" stroke-width="11"/>
+      <circle cx="31" cy="91" r="12" fill="#FFEBC9"/>
+      <path d="M80 26L97 43L80 60L63 43Z" fill="#D8FF63"/>
+      <rect x="103" y="95" width="16" height="25" rx="8" fill="#4E60E8" transform="rotate(-24 111 108)"/>
+    </pattern>
+    <clipPath id="left-paper">
+      <path d="M17 46L197 29L234 76L214 133L252 192L219 248L248 316L204 375L224 473L33 489L18 402L28 315L14 225L29 136Z"/>
+    </clipPath>
+    <clipPath id="right-paper">
+      <path d="M496 27L306 43L278 91L309 149L269 208L302 267L274 334L311 397L286 478L478 490L496 407L484 316L500 226L484 133Z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#0D0D16"/>
+  <path d="M21 54L201 37L242 83L221 141L259 199L226 257L256 324L211 383L231 481L40 497L25 410L35 323L21 233L36 144Z" fill="#05050A" opacity="0.74"/>
+  <path d="M491 35L301 51L273 99L304 157L264 216L297 275L269 342L306 405L281 486L473 498L491 415L479 324L495 234L479 141Z" fill="#05050A" opacity="0.74"/>
+  <path d="M17 46L197 29L234 76L214 133L252 192L219 248L248 316L204 375L224 473L33 489L18 402L28 315L14 225L29 136Z" fill="url(#wrap)"/>
+  <path d="M496 27L306 43L278 91L309 149L269 208L302 267L274 334L311 397L286 478L478 490L496 407L484 316L500 226L484 133Z" fill="url(#wrap)"/>
+  <g clip-path="url(#left-paper)" opacity="0.98">
+    <path d="M-12 162L225 91M-9 338L239 266M33 478L216 425" fill="none" stroke="#FFEBC9" stroke-width="7"/>
+    <path d="M30 56L187 476" fill="none" stroke="#4E60E8" stroke-width="9" stroke-dasharray="19 28"/>
+  </g>
+  <g clip-path="url(#right-paper)" opacity="0.98">
+    <path d="M280 99L521 30M269 278L518 204M289 454L522 389" fill="none" stroke="#FFEBC9" stroke-width="7"/>
+    <path d="M323 36L474 486" fill="none" stroke="#4E60E8" stroke-width="9" stroke-dasharray="19 28"/>
+  </g>
+  <path d="M197 29L234 76L214 133L252 192L219 248L248 316L204 375L224 473L181 425L194 375L217 316L186 249L220 192L183 134L203 78Z" fill="#FFEBC9" stroke="#0D0D16" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M306 43L278 91L309 149L269 208L302 267L274 334L311 397L286 478L331 430L317 397L294 335L330 268L299 208L337 150L307 92Z" fill="#D8FF63" stroke="#0D0D16" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M234 76L214 133M252 192L219 248M248 316L204 375" fill="none" stroke="#F23872" stroke-width="13" stroke-linecap="round"/>
+  <path d="M278 91L309 149M269 208L302 267M274 334L311 397" fill="none" stroke="#4E60E8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M202 78L218 107L207 133M307 92L293 120L307 149M183 134L202 163L187 189M337 150L317 179L331 206M186 249L205 282L190 313M330 268L311 301L326 332M181 425L200 403L204 375M331 430L313 409L311 397" fill="none" stroke="#0D0D16" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 102L193 86M322 91L481 78M24 454L205 438M309 443L484 454" fill="none" stroke="#FF9B44" stroke-width="5" opacity="0.9"/>
+</svg>

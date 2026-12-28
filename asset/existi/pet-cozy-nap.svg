@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Cozy Nap master Icon</title>
+  <desc id="desc">A saturated aubergine field holds an original soft-touch switch talisman. The asleep pet is the depressed coral rocker fitted into a dark resting bed.</desc>
+  <defs>
+    <pattern id="field-stitch" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M4 18H12" stroke="#3D1657" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="25" cy="18" r="1.5" fill="#54206D"/>
+    </pattern>
+    <pattern id="touch-grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#2A222E"/>
+      <circle cx="13" cy="10" r="0.9" fill="#0D0A10"/>
+      <path d="M2 15L7 14" stroke="#27202B" stroke-width="1.5" stroke-linecap="round"/>
+    </pattern>
+    <clipPath id="housing-clip">
+      <path d="M75 158C83 124 109 101 143 95L394 52C430 46 463 70 469 106L493 269C499 306 477 341 442 353L146 454C108 467 67 443 61 403L36 233C31 197 45 169 75 158Z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#2B0D3F"/>
+  <rect width="512" height="512" fill="url(#field-stitch)" opacity="0.72"/>
+  <path d="M-24 409C99 365 173 364 263 397C343 426 419 428 543 381" fill="none" stroke="#42185B" stroke-width="18" stroke-linecap="round"/>
+  <path d="M-19 81C105 105 181 94 272 54C357 17 439 20 535 54" fill="none" stroke="#35124C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M88 180C92 143 120 118 154 111L404 67C441 61 475 86 481 123L505 286C511 323 489 359 454 371L158 472C119 485 78 461 72 421L47 251C42 215 57 187 88 180Z" fill="#130916" opacity="0.58"/>
+  <path d="M75 158C83 124 109 101 143 95L394 52C430 46 463 70 469 106L493 269C499 306 477 341 442 353L146 454C108 467 67 443 61 403L36 233C31 197 45 169 75 158Z" fill="#17131D"/>
+  <path d="M75 158C83 124 109 101 143 95L394 52C430 46 463 70 469 106L493 269C499 306 477 341 442 353L146 454C108 467 67 443 61 403L36 233C31 197 45 169 75 158Z" fill="url(#touch-grain)" opacity="0.64" clip-path="url(#housing-clip)"/>
+  <path d="M109 181C88 187 78 204 82 227L102 370C106 394 129 408 152 400L418 310C439 303 452 282 448 259L430 133C427 112 407 98 386 102L156 141C132 145 115 158 109 181Z" fill="#493552"/>
+  <path d="M123 191C107 196 99 210 102 228L118 345C121 364 139 375 158 369L403 291C421 285 431 269 428 250L413 147C410 131 395 120 378 123L166 158C146 161 131 173 123 191Z" fill="#2B2032"/>
+  <path d="M122 195C107 201 100 213 103 229L106 250C148 210 208 200 268 214L316 229C332 209 359 202 379 215L391 203L399 230C411 243 414 262 406 278L424 265L410 164C408 147 392 137 375 140L168 174C147 178 132 185 122 195Z" fill="#67476F" opacity="0.55"/>
+  <path d="M104 347L137 336L145 366L111 377Z" fill="#8B6397"/>
+  <path d="M145 329L178 392L383 323L337 304C309 324 270 334 224 336C193 337 163 333 145 329Z" fill="#C64B57"/>
+  <path d="M117 302C108 276 116 250 139 231C169 206 219 201 268 214L316 229C331 209 359 202 379 215L391 203L399 230C412 244 414 264 406 280C395 303 367 315 337 304C308 325 269 335 224 336C178 338 132 329 117 302Z" fill="#FF755C"/>
+  <path d="M130 284C153 296 183 300 217 299C260 298 297 289 328 270C354 283 377 279 394 266C392 290 366 306 337 296C307 316 269 326 225 327C181 328 140 320 125 297C122 292 121 287 121 282C124 282 127 283 130 284Z" fill="#F06455" opacity="0.72"/>
+  <path d="M354 253C345 260 335 260 327 254" fill="none" stroke="#2D162F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M379 215L391 203L399 230" fill="none" stroke="#FF9A73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="267" cy="337" r="19" fill="#D7F36B"/>
+  <circle cx="267" cy="337" r="8" fill="#17131D"/>
+  <path d="M409 137L440 132L445 164L414 169Z" fill="#17131D"/>
+  <path d="M416 145L434 142L437 158L419 161Z" fill="#765381"/>
+  <path d="M89 205L100 203" stroke="#F0AE70" stroke-width="8" stroke-linecap="round"/>
+  <path d="M113 137L163 128" stroke="#F0AE70" stroke-width="10" stroke-linecap="round"/>
+  <path d="M175 126L203 121" stroke="#7E5B94" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="123" cy="421" r="8" fill="#2B0D3F"/>
+  <circle cx="152" cy="411" r="5" fill="#2B0D3F"/>
+  <path d="M461 295L476 290" stroke="#D7F36B" stroke-width="6" stroke-linecap="round"/>
+</svg>

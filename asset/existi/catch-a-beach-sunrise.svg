@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">First-Light Aperture</title>
+  <desc id="desc">A small coral solar edge newly breaches the gap between two offset predawn contact fields.</desc>
+  <defs><clipPath id="sunrise-first-field"><path d="M36 151 433 78l36 34-21 126-162 31-238 7-25-33Z"/></clipPath></defs>
+  <path d="M36 151 433 78l36 34-21 126-162 31-238 7-25-33Z" fill="#18223d"/>
+  <circle cx="346" cy="265" r="55" fill="#ff5b3d" clip-path="url(#sunrise-first-field)"/>
+  <path d="m49 298 239-10 162-32-14 112-48 43-313 29-31-39Z" fill="#264a67"/>
+  <path d="M48 284c103 3 200-4 403-40" fill="none" stroke="#f7f0df" stroke-width="13"/>
+  <path d="M68 349c77-17 147-15 216-1 58 12 106 8 151-5" fill="none" stroke="#91aeb6" stroke-width="7"/>
+  <path d="M80 165h91M80 185h47" stroke="#f7f0df" stroke-width="8"/>
+  <path d="M346 349v-43" stroke="#ff5b3d" stroke-width="9"/>
+</svg>

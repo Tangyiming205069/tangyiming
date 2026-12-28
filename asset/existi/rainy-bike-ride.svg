@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Rain Ride Weather Weave collectible icon">
+  <title>Rain Ride — Weather Weave master</title>
+  <defs>
+    <clipPath id="master-swatch">
+      <path d="M92 78 396 61 442 127 418 415 118 442 69 371Z"/>
+    </clipPath>
+    <pattern id="ripstop" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H28M.5 0V28" fill="none" stroke="#9AB1AF" stroke-width="1" opacity=".22"/>
+      <path d="M0 14H28M14 0V28" fill="none" stroke="#1D3539" stroke-width=".7" opacity=".18"/>
+    </pattern>
+    <filter id="cloth-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#071215" flood-opacity=".42"/>
+    </filter>
+  </defs>
+
+  <path d="M92 78 396 61 442 127 418 415 118 442 69 371Z" fill="#3F5B60" filter="url(#cloth-shadow)"/>
+  <g clip-path="url(#master-swatch)">
+    <path d="M62 84 445 55 451 442 58 456Z" fill="#45646A"/>
+    <path d="M62 84 445 55 451 442 58 456Z" fill="url(#ripstop)"/>
+    <path d="M74 346 429 310 430 444 76 455Z" fill="#344D53" opacity=".5"/>
+    <path d="M91 93 402 76 426 128" fill="none" stroke="#789195" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".8"/>
+    <path d="M87 386 119 424 402 399" fill="none" stroke="#263F44" stroke-width="7" opacity=".85"/>
+    <path d="M91 386 121 418 400 393" fill="none" stroke="#85A09F" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".7"/>
+
+    <!-- Rain warp: all three cords are laid first. -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#1E3439" stroke-width="25">
+        <path d="M156 87 191 432"/>
+        <path d="M244 74 269 438"/>
+        <path d="M334 68 344 426"/>
+      </g>
+      <g stroke="#B9EEE4" stroke-width="12">
+        <path d="M156 87 191 432"/>
+        <path d="M244 74 269 438"/>
+        <path d="M334 68 344 426"/>
+      </g>
+      <g stroke="#F1FFF9" stroke-width="2.8" opacity=".7">
+        <path d="M153 88 188 432"/>
+        <path d="M241 75 266 438"/>
+        <path d="M331 68 341 426"/>
+      </g>
+    </g>
+
+    <!-- The open wheel weft crosses above the outer rain cords. -->
+    <path d="M129 346C90 268 121 176 198 133 276 90 377 121 416 204 448 273 416 350 352 391" fill="none" stroke="#1C3136" stroke-width="40" stroke-linecap="round"/>
+    <path d="M129 346C90 268 121 176 198 133 276 90 377 121 416 204 448 273 416 350 352 391" fill="none" stroke="#D3F7EE" stroke-width="18" stroke-linecap="round"/>
+    <path d="M129 346C90 268 121 176 198 133 276 90 377 121 416 204 448 273 416 350 352 391" fill="none" stroke="#8BCBC3" stroke-width="3" stroke-dasharray="2 15" stroke-linecap="round" opacity=".95"/>
+
+    <!-- Center rain cord is re-woven above the wheel, establishing alternating depth. -->
+    <path d="M244 74 269 438" fill="none" stroke="#1E3439" stroke-width="28" stroke-linecap="round"/>
+    <path d="M244 74 269 438" fill="none" stroke="#B9EEE4" stroke-width="12" stroke-linecap="round"/>
+    <path d="M241 75 266 438" fill="none" stroke="#F1FFF9" stroke-width="2.8" stroke-linecap="round" opacity=".72"/>
+
+    <!-- Sparse bar-tack stitches call out construction, not performance. -->
+    <g fill="#FF735D">
+      <path d="M165 136 180 133 181 139 166 142Z"/>
+      <path d="M247 120 261 119 262 126 248 127Z"/>
+      <path d="M335 134 350 137 348 143 333 140Z"/>
+      <path d="M401 321 414 326 411 332 398 327Z"/>
+    </g>
+    <g fill="#D9FFF4" opacity=".6">
+      <circle cx="98" cy="202" r="2.5"/><circle cx="113" cy="285" r="2"/><circle cx="383" cy="91" r="2.5"/><circle cx="426" cy="258" r="2"/>
+    </g>
+  </g>
+  <path d="M92 78 396 61 442 127 418 415 118 442 69 371Z" fill="none" stroke="#21383D" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M99 89 391 73 430 132 407 404 123 430 82 367Z" fill="none" stroke="#7F9999" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round" opacity=".72"/>
+</svg>

@@ -9,12 +9,12 @@
 <meta property="og:title" content="Yiming Tang · 唐一茗">
 <meta property="og:description" content="AgentVoya · Baidu · USC · UC Irvine">
 <link rel="icon" href="asset/yt.svg?v=2">
-<link rel="stylesheet" href="timeline.css?v=2">
+<link rel="stylesheet" href="timeline.css?v=4">
 <script>
 const language = new URLSearchParams(location.search).get('lang');
 if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) document.documentElement.lang = 'en';
 </script>
-<script src="timeline.js?v=2" defer></script>
+<script src="timeline.js?v=4" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -110,16 +110,93 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <p lang="en">I take models from experiments to production at Baidu Baikan. I build pipelines to clean, label and validate training data, then train the models, evaluate their performance and make inference more efficient.</p>
 </div></section>
 <section id="existi" data-group="life" data-date="2026.02" data-name="Existi · 已暂停|Existi · Paused">
-<div class="engraving" aria-hidden="true"></div>
 <div class="copy">
 <div class="eyebrow"><span lang="zh">2026.02 启动　/　已暂停</span><span lang="en">Started Feb 2026　/　Paused</span></div>
-<h2>Existi<em>.app</em></h2>
-<h3 lang="zh">用一张照片，收藏人生中的第一次。</h3><h3 lang="en">Collecting life’s firsts, one photo at a time.</h3>
-<p lang="zh">我做了一款能从照片中识别生活经历、解锁成就的应用。初版「万象」进入魔搭黑客松复赛，聚集了 28 位种子用户。</p>
-<p lang="en">I built an app that turned moments in photos into collectible achievements. The first version, Omniverse, reached the ModelScope Hackathon semifinals and brought together 28 early users.</p>
-<p lang="zh">根据早期用户的反馈，我重新设计了收集体验，为 991 枚成就分别创作了名字、故事和图标。</p>
-<p lang="en">Early feedback led me to redesign the collection and create a name, story and icon for each of 991 achievements.</p>
-</div></section>
+<h2>Existi</h2>
+<h3 lang="zh">把生活瞬间变成可收藏的成就</h3>
+<h3 lang="en">Collect everyday moments</h3>
+<p lang="zh">拍下海边的日出或和朋友的野餐，Existi 就能用 AI 识别照片里的场景，解锁对应的成就。</p>
+<p lang="en">Existi used AI to spot moments like a beach sunrise in your photos and unlock collectible Charms.</p>
+<p lang="zh">初代产品「万象」入围魔搭黑客松复赛，吸引了 28 位种子用户。后来我独立开发了 Existi，将成就目录扩充到 <strong>5,898 枚</strong>。</p>
+<p lang="en">My prototype, Omniverse, reached the ModelScope Hackathon semifinals and drew 28 early users. I then built Existi independently, expanding the catalog to <strong>5,898 Charms</strong>.</p>
+<a class="visit" href="https://modelscope.cn/posts/5870"><span lang="zh">查看初代产品 · ModelScope</span><span lang="en">Omniverse on ModelScope</span></a>
+</div>
+<div class="engraving collection">
+  <div class="charms" role="group" aria-labelledby="wall-caption">
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="海边等日出|Catch a Beach Sunrise" data-note="赶上清晨的第一束光。|There for the first shift of light."
+      data-rule="拍下海边迎接日出的人，太阳刚好出现在地平线附近。|Show someone at the shore at sunrise, with the sun on or just above the horizon." data-tone="#d8e3e7">
+      <img width="100" height="100" src="asset/existi/catch-a-beach-sunrise.svg" alt="Catch a Beach Sunrise" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="酣睡时刻|Cozy Nap" data-note="一合眼，就睡着了。|Out like a light."
+      data-rule="拍下宠物在为它准备的休息处熟睡的样子。|Show a pet fast asleep in a spot set up for resting." data-tone="#ded9e5">
+      <img width="100" height="100" src="asset/existi/pet-cozy-nap.svg" alt="Cozy Nap" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="镜中一刻|Mirror Check" data-note="镜子也在看你。|The frame looked back."
+      data-rule="在镜子里同时拍到人物和拍摄设备，或能看出正在拍照的姿势。|Show someone in a mirror with the camera or the pose of taking a photo visible in the reflection." data-tone="#f1dcd5">
+      <img width="100" height="100" src="asset/existi/mirror-check.svg" alt="Mirror Check" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="靠窗的世界|Window Seat World" data-note="窗框不动，风景在走。|The view moved. The frame stayed."
+      data-rule="从汽车、火车、巴士或飞机的窗户拍下窗外的风景，画面里保留窗框。|Frame the view through the window of a car, train, bus or plane." data-tone="#e5e4df">
+      <img width="100" height="100" src="asset/existi/window-seat-world.svg" alt="Window Seat World" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="香蕉比肌肉|Banana vs. Bicep" data-note="拿根香蕉比比看。|Scale check, snack edition."
+      data-rule="把香蕉贴近一条正在展示肌肉的手臂，拍下这组有趣的大小对比。|Pose a banana right next to a flexed or muscular arm for a playful comparison." data-tone="#e8dbcf">
+      <img width="100" height="100" src="asset/existi/banana-vs-bicep.svg" alt="Banana vs. Bicep" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="人海中的现场|Live from the Crowd" data-note="隔着人海，也能听见。|The distance still felt loud."
+      data-rule="从观众席中或人群后方，拍下正在演出的舞台。|Capture a live performance from within or behind the audience." data-tone="#f7d2bf">
+      <img width="100" height="100" src="asset/existi/live-from-the-crowd.svg" alt="Live from the Crowd" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="脚下的路|Trail Underfoot" data-note="前方的路，已经铺好。|The way forward was already there."
+      data-rule="拍下自然风景中一条清晰可见、向画面深处延伸的小路。|Capture a distinct path or trail leading into a natural landscape." data-tone="#e4ddcf">
+      <img width="100" height="100" src="asset/existi/trail-underfoot.svg" alt="Trail Underfoot" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="潜入蔚蓝|Into the Blue" data-note="离海水再近一点。|Blue, up close."
+      data-rule="拍下有人戴着潜水面镜、使用呼吸管在自然水域浮潜的场景。|Show someone snorkeling in open water with a mask and breathing tube." data-tone="#d8e4de">
+      <img width="100" height="100" src="asset/existi/open-water-snorkel.svg" alt="Into the Blue" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="拆礼物|Unwrapped" data-note="惊喜终于揭晓。|The surprise found its moment."
+      data-rule="拍下人与人之间递出、接过或拆开包装好的礼物的瞬间。|Capture someone giving, receiving or unwrapping a wrapped gift with another person." data-tone="#ecdce5">
+      <img width="100" height="100" src="asset/existi/gift-exchange.svg" alt="Unwrapped" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="机器人起舞|Robot Dance Act" data-note="让机器人踩上节拍。|The routine goes robotic."
+      data-rule="拍下人形机器人跳舞、排舞或面向观众表演的瞬间。|Show a humanoid robot striking a dance pose, following choreography or performing for an audience." data-tone="#f0d8ba">
+      <img width="100" height="100" src="asset/existi/robot-dance-performance.svg" alt="Robot Dance Act" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="雨中骑行|Rain Ride" data-note="雨还在下，车轮还在转。|Still rolling."
+      data-rule="拍下雨中骑公路自行车的人，能看见雨滴或多处明显被雨淋湿的痕迹。|Show someone riding a road bike in visible rain or with clear signs of rain across the scene." data-tone="#d5e1de">
+      <img width="100" height="100" src="asset/existi/rainy-bike-ride.svg" alt="Rain Ride" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="一起野餐|Picnic, Together" data-note="好吃的，分着吃。|Pass the good part."
+      data-rule="拍下几个人在户外围坐分享食物的场景，画面里有野餐用品、食物或露营餐具。|Show several people outdoors gathered around food, picnic supplies or a camp meal." data-tone="#e1dfe9">
+      <img width="100" height="100" src="asset/existi/picnic-with-friends.svg" alt="Picnic, Together" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="手绘陶器成双|Matching Hand-Painted Pottery Set" data-note="两件陶器，共用一种图案。|Two pieces. One visual language."
+      data-rule="同一张照片里至少有两件带相同手绘图案的陶器，其中一件是杯子。|Show at least two ceramic pieces with the same hand-painted motif, including a mug or cup." data-tone="#e9e4d7">
+      <img width="100" height="100" src="asset/existi/matching-hand-painted-pottery-set.svg" alt="Matching Hand-Painted Pottery Set" loading="lazy">
+    </button>
+    <button type="button" aria-haspopup="dialog" aria-controls="charm-detail"
+      data-label="开饭了|Dinner, Served" data-note="主菜上桌。|The table found its main event."
+      data-rule="在家中的厨房或餐桌拍下一顿做好的正餐，画面里能看到餐盘、锅具或几道菜。|Show a home-cooked meal ready to eat, with serving dishes, cookware or several prepared dishes in view." data-tone="#dcdbef">
+      <img width="100" height="100" src="asset/existi/home-dinner-served.svg" alt="Dinner, Served" loading="lazy">
+    </button>
+  </div>
+  <div id="wall-caption"><span lang="zh">精选 14 枚 · 点击查看解锁条件</span><span lang="en">14 Charms · Tap to see how to unlock each</span></div>
+</div>
+</section>
 <section id="cost" data-group="work" data-date="2026.04" data-name="AI Cost Estimator">
 <div class="engraving" aria-hidden="true"></div>
 <div class="copy">
@@ -176,6 +253,21 @@ if (language === 'en' || (!language && !navigator.language.startsWith('zh'))) do
 <h2 id="who"><span lang="zh">唐一茗</span><span lang="en">Yiming Tang</span></h2>
 <p lang="zh">想聊聊 AgentVoya、研究或合作？欢迎给我写信。</p><p lang="en">For questions about AgentVoya, research or collaboration, drop me a line.</p>
 <a class="visit" href="mailto:tangyiming510@gmail.com">tangyiming510@gmail.com</a>
+</dialog>
+<dialog id="charm-detail" aria-labelledby="charm-name" aria-describedby="charm-rule">
+  <button type="button" class="close" autofocus>×</button>
+  <div id="charm-stage"><img src="asset/existi/catch-a-beach-sunrise.svg" loading="lazy" alt="" width="240" height="240"></div>
+  <div class="charm-info" aria-live="polite" aria-atomic="true">
+    <h2 id="charm-name"></h2>
+    <p id="charm-note"></p>
+    <h3><span lang="zh">解锁条件</span><span lang="en">How to unlock</span></h3>
+    <p id="charm-rule"></p>
+  </div>
+  <div class="charm-nav">
+    <button type="button" id="charm-prev"><svg><use href="#down"/></svg></button>
+    <span id="charm-position"></span>
+    <button type="button" id="charm-next"><svg><use href="#down"/></svg></button>
+  </div>
 </dialog>
 </body>
 </html>

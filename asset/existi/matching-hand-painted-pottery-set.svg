@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Echo Diptych</title>
+  <desc id="desc">Two unequal ceramic fields carry differently cropped versions of the same cobalt brush gesture.</desc>
+  <defs>
+    <clipPath id="pottery-slab"><path d="M48 103Q47 75 75 67l127-24q28-5 30 24l18 307q2 34-31 42L91 445q-34 8-37-27Z"/></clipPath>
+    <clipPath id="pottery-medallion"><path d="M295 83c52-31 117-10 147 43 31 55 23 140-10 204-33 67-92 101-140 73-49-30-61-108-44-183 15-64 20-120 47-137Z"/></clipPath>
+    <g id="pottery-gesture">
+      <path d="M-76 66C-51 23-13-27 62-67" fill="none" stroke="#173c91" stroke-width="24" stroke-linecap="round"/>
+      <path d="m-32 2-43-24M4-30l44 27M-2-20l-23-39" fill="none" stroke="#173c91" stroke-width="19" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M60 115Q59 87 87 79l127-24q28-5 30 24l18 307q2 34-31 42L103 457q-34 8-37-27Z" fill="#ad6247"/>
+  <path d="M307 95c52-31 117-10 147 43 31 55 23 140-10 204-33 67-92 101-140 73-49-30-61-108-44-183 15-64 20-120 47-137Z" fill="#ad6247"/>
+  <path d="M48 103Q47 75 75 67l127-24q28-5 30 24l18 307q2 34-31 42L91 445q-34 8-37-27Z" fill="#eee4cc" stroke="#173c91" stroke-width="9"/>
+  <path d="M295 83c52-31 117-10 147 43 31 55 23 140-10 204-33 67-92 101-140 73-49-30-61-108-44-183 15-64 20-120 47-137Z" fill="#cbd5dc" stroke="#173c91" stroke-width="9"/>
+  <g clip-path="url(#pottery-slab)"><use href="#pottery-gesture" transform="translate(145 237) rotate(-11) scale(1.22)"/></g>
+  <g clip-path="url(#pottery-medallion)"><use href="#pottery-gesture" transform="translate(365 243) rotate(17) scale(1.18)"/></g>
+  <path d="M51 350c57 7 126-14 195-29l6 87-166 38-31-20Z" fill="#d8d1be" opacity=".82" clip-path="url(#pottery-slab)"/>
+  <path d="M306 338c28 44 85 55 123 6" fill="none" stroke="#eee4cc" stroke-width="12" stroke-linecap="round" opacity=".92" clip-path="url(#pottery-medallion)"/>
+  <path d="m87 387 72-14" stroke="#173c91" stroke-width="6" opacity=".25"/>
+  <circle cx="253" cy="435" r="9" fill="#bd6547"/>
+  <circle cx="278" cy="435" r="9" fill="#173c91"/>
+</svg>
